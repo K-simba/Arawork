@@ -204,6 +204,15 @@ textarea{min-height:76px;resize:vertical}
 .mbox h3{margin:0;font:400 24px Marcellus,serif}
 .bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--grad)}
 .exv{width:100%;max-height:52vh;border-radius:14px;background:#000}
+.tu{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none}.tu>div{flex:0 0 100%;scroll-snap-align:center;display:grid;gap:8px;align-content:start}
+.ill{height:200px;border-radius:18px;background:var(--pearl);display:grid;place-items:center}
+.scr{width:160px;height:176px;border-radius:18px;background:#fff;color:#3b2342;padding:12px 10px;display:grid;gap:7px;align-content:start;font:600 11px/1.3 Quicksand,sans-serif;box-shadow:0 0 0 3px #d9b46a,0 14px 30px -14px #6b3d82}
+.scr b{font-size:12px}.m-in{border:1px solid #e4dcef;border-radius:8px;padding:5px 7px;background:#fbf8fe}.m-b{border-radius:9px;padding:7px;text-align:center;font-weight:700;color:#fff;background:linear-gradient(120deg,#f29ac6,#a98bea,#8fb8f2)}.m-g{background:linear-gradient(135deg,#fbe9b7,#d9b46a 45%,#a97f39 60%,#f5dfa2);color:#3a2808}
+.m-bub{border-radius:10px;padding:7px;background:#f3eefa}.m-me{background:#ffe3f0;justify-self:end;max-width:85%}.m-row{display:flex;gap:6px;align-items:center}
+.tap{position:relative}.tap::after{content:"";position:absolute;inset:-5px;border-radius:12px;border:2px solid #d9b46a;animation:pu 1.4s infinite}
+@keyframes pu{0%{opacity:1;transform:scale(.94)}100%{opacity:0;transform:scale(1.14)}}
+.tu h4{margin:0;font:400 19px/1.25 Marcellus,serif;color:var(--ink)}.tu p{margin:0;font-size:15px}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--grad);width:20px;border-radius:9px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(30px);opacity:0;z-index:60;background:#3b2342;color:#fff;padding:10px 16px;border-radius:14px;font-weight:600;transition:.3s;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 #bin{position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden}
@@ -256,7 +265,16 @@ rate:"Trop de demandes, réessaie dans un instant.",ai_err:"Claude n’a pas pu 
 tpl_glow:"Glow Up",tpl_dreamy:"Rêveuse",tpl_ba:"Avant / Après",tpl_hook:"Accroche 3 s",tpl_vlog:"Vlog doux",tpl_luxe:"Luxe doré",tpl_snap:"Story Snap",tpl_fast:"Rythme rapide",tpl_neon:"Néon rose",
 d_glow:"Flash + texte doré",d_dreamy:"Lavande, flou, chrome",d_ba:"Rideau, 2 étiquettes",d_hook:"Zoom, bulle, 1,5 s",d_vlog:"Pastel, fondu",d_luxe:"Or, vignette",d_snap:"Givre, glissement",d_fast:"1 s par photo, glitch",d_neon:"Ciné, tourbillon",
 before:"AVANT",after:"APRÈS",
-ask_t:"Demander à Claude (gratuit)",ask_1:"1. Copie la demande, colle-la dans l’appli Claude avec ton propre compte (gratuit).",ask_copy:"Copier la demande",ask_open:"Ouvrir Claude",ask_2:"2. Copie toute la réponse de Claude et colle-la ici :",ask_ph:"Colle la réponse de Claude ici…",ask_import:"Importer la réponse",ask_ok:"Réponse importée !",ask_bad:"Je n’ai pas trouvé d’accroches ni de hashtags dans ce texte. Copie bien toute la réponse de Claude.",ask_manual:"Sélectionne la demande ci-dessous et copie-la."},
+ask_t:"Demander à Claude (gratuit)",ask_1:"1. Copie la demande, colle-la dans l’appli Claude avec ton propre compte (gratuit).",ask_copy:"Copier la demande",ask_open:"Ouvrir Claude",ask_2:"2. Copie toute la réponse de Claude et colle-la ici :",ask_ph:"Colle la réponse de Claude ici…",ask_import:"Importer la réponse",ask_ok:"Réponse importée !",ask_bad:"Je n’ai pas trouvé d’accroches ni de hashtags dans ce texte. Copie bien toute la réponse de Claude.",ask_manual:"Sélectionne la demande ci-dessous et copie-la.",
+tu_open:"Voir le tutoriel",tu_t:"Tutoriel : AraWork + Claude",tu_prev:"Précédent",tu_next:"Suivant",tu_go:"C’est parti !",tu_step:"Étape",
+tu1:"Crée ton compte Claude gratuit",tu1p:"Une seule fois : télécharge l’appli Claude (Play Store ou App Store) ou va sur claude.ai, puis inscris-toi gratuitement avec ton e-mail ou ton compte Google.",
+tu2:"Décris ta vidéo",tu2p:"Dans AraWork, onglet Viral : choisis ta plateforme, écris le sujet de ta vidéo, puis ta niche et ton ton.",
+tu3:"Copie la demande",tu3p:"Touche « Copier la demande ». AraWork prépare tout le message pour Claude avec les infos de ton montage.",
+tu4:"Colle-la dans Claude",tu4p:"Touche « Ouvrir Claude », démarre une nouvelle conversation, fais un appui long dans la zone de message → Coller, puis envoie.",
+tu5:"Copie la réponse",tu5p:"Quand Claude a fini, touche l’icône Copier sous sa réponse (ou appui long sur le texte → Tout sélectionner → Copier).",
+tu6:"Importe dans AraWork",tu6p:"Reviens dans AraWork, colle dans le champ « Colle la réponse de Claude ici », puis touche « Importer la réponse ».",
+tu7:"Utilise les idées",tu7p:"Touche une accroche pour l’ajouter en ouverture de ta vidéo. Copie la légende et les hashtags pour ton post. Tu peux recommencer autant que tu veux !",
+m_sign:"S’inscrire gratuitement",m_mail:"ton@email.com",m_topic:"Sujet : ma routine",m_niche:"Niche : Beauté",m_tone:"Ton : Glam",m_msg:"Tu es expert(e) en vidéos…",m_send:"Envoyer",m_ans:"{\"hooks\": [\"Mon secret…",m_copy:"Copier",m_paste:"Réponse collée ✓"},
 en:{
 demo:"Demo example — import your photos and videos to get started.",export:"Export",loop:"Loop",safe:"UI zones",timeline:"Timeline",
 t_media:"Media",t_text:"Text",t_st:"Stickers",t_filter:"Filters",t_trans:"Transitions",t_music:"Music",t_tpl:"Templates",t_viral:"Viral",t_style:"Style",
@@ -290,7 +308,16 @@ rate:"Too many requests, try again shortly.",ai_err:"Claude couldn’t answer. T
 tpl_glow:"Glow Up",tpl_dreamy:"Dreamy",tpl_ba:"Before / After",tpl_hook:"3 s hook",tpl_vlog:"Soft vlog",tpl_luxe:"Golden luxe",tpl_snap:"Snap story",tpl_fast:"Fast pace",tpl_neon:"Pink neon",
 d_glow:"Flash + gold text",d_dreamy:"Lavender, blur, chrome",d_ba:"Wipe, 2 labels",d_hook:"Zoom, bubble, 1.5 s",d_vlog:"Pastel, fade",d_luxe:"Gold, vignette",d_snap:"Frost, slide",d_fast:"1 s per photo, glitch",d_neon:"Cine, swirl",
 before:"BEFORE",after:"AFTER",
-ask_t:"Ask Claude (free)",ask_1:"1. Copy the request and paste it into the Claude app with your own (free) account.",ask_copy:"Copy the request",ask_open:"Open Claude",ask_2:"2. Copy Claude’s whole answer and paste it here:",ask_ph:"Paste Claude’s answer here…",ask_import:"Import answer",ask_ok:"Answer imported!",ask_bad:"I couldn’t find hooks or hashtags in that text. Make sure you copy Claude’s whole answer.",ask_manual:"Select the request below and copy it."}};
+ask_t:"Ask Claude (free)",ask_1:"1. Copy the request and paste it into the Claude app with your own (free) account.",ask_copy:"Copy the request",ask_open:"Open Claude",ask_2:"2. Copy Claude’s whole answer and paste it here:",ask_ph:"Paste Claude’s answer here…",ask_import:"Import answer",ask_ok:"Answer imported!",ask_bad:"I couldn’t find hooks or hashtags in that text. Make sure you copy Claude’s whole answer.",ask_manual:"Select the request below and copy it.",
+tu_open:"Watch the tutorial",tu_t:"Tutorial: AraWork + Claude",tu_prev:"Previous",tu_next:"Next",tu_go:"Let’s go!",tu_step:"Step",
+tu1:"Create your free Claude account",tu1p:"Only once: download the Claude app (Play Store or App Store) or go to claude.ai, then sign up for free with your email or Google account.",
+tu2:"Describe your video",tu2p:"In AraWork, Viral tab: pick your platform, write your video topic, then your niche and tone.",
+tu3:"Copy the request",tu3p:"Tap “Copy the request”. AraWork writes the whole message for Claude with your edit’s details.",
+tu4:"Paste it into Claude",tu4p:"Tap “Open Claude”, start a new chat, long-press the message box → Paste, then send.",
+tu5:"Copy the answer",tu5p:"When Claude is done, tap the Copy icon under its answer (or long-press the text → Select all → Copy).",
+tu6:"Import into AraWork",tu6p:"Go back to AraWork, paste into “Paste Claude’s answer here”, then tap “Import answer”.",
+tu7:"Use the ideas",tu7p:"Tap a hook to add it as your video’s opener. Copy the caption and hashtags for your post. Repeat as often as you like!",
+m_sign:"Sign up for free",m_mail:"you@email.com",m_topic:"Topic: my routine",m_niche:"Niche: Beauty",m_tone:"Tone: Glam",m_msg:"You are a short-form video expert…",m_send:"Send",m_ans:"{\"hooks\": [\"My secret…",m_copy:"Copy",m_paste:"Answer pasted ✓"}};
 let lang=store.get('aw.lang')||'fr';
 const t=k=>(L[lang]&&L[lang][k])||L.fr[k]||k;
 
@@ -524,7 +551,7 @@ cv.addEventListener('pointerup',()=>{if(drag&&drag.moved)commit();drag=null});
 /* ---------- panel ---------- */
 const TABS=[['media','media','t_media'],['text','text','t_text'],['st','st','t_st'],['filter','filter','t_filter'],['trans','trans','t_trans'],['music','music','t_music'],['tpl','tpl','t_tpl'],['viral','viral','t_viral'],['style','style','t_style']];
 function renderTabs(){$('#tabs').innerHTML=TABS.map(([k,i,l])=>`<button class="tab${tab===k?' on':''}" data-tab="${k}">${ic(i)}<span>${esc(t(l))}</span></button>`).join('');const on=$('#tabs .on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})}
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;renderTabs();renderPanel()});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;renderTabs();renderPanel();if(tab==='viral'&&!store.get('aw.tuto'))openTuto()});
 const fmtN=(v,st)=>st<1?(+v).toFixed(st<.1?2:1):Math.round(v);
 const rg=(lb,k,min,max,st,v,u='')=>`<label class="rg"><span>${esc(lb)}</span><input type="range" data-k="${k}" data-u="${u}" min="${min}" max="${max}" step="${st}" value="${v}"><output>${fmtN(v,st)}${u}</output></label>`;
 const chip=(act,v,lb,on,extra='')=>`<button class="chip${on?' on':''}" data-act="${act}" data-v="${esc(v)}" ${extra}>${esc(lb)}</button>`;
@@ -584,7 +611,7 @@ function pViral(){const {sc,items}=viral(),R=50,C=2*Math.PI*R,g=S.gen;
    <div class="row"><label style="flex:1"><h4>${t('niche')}</h4><select class="in" data-k="s.niche">${Object.keys(NT).map(k=>`<option value="${k}"${S.niche===k?' selected':''}>${t(k)}</option>`).join('')}</select></label>
    <label style="flex:1"><h4>${t('tone')}</h4><select class="in" data-k="s.tone">${['fun','insp','edu','myst','glam'].map(k=>`<option value="${k}"${S.tone===k?' selected':''}>${t(k)}</option>`).join('')}</select></label></div>
    <div class="row"><button class="btn pri" data-act="gen">${ic('spark')} ${t('gen')}</button>${SAMPLE?`<button class="btn gold" data-act="ai" ${aiBusy?'disabled':''}>${aiBusy?t('ai_busy'):t('ai')}</button>`:''}</div></div>
-  <div class="box"><h4>${t('ask_t')}</h4><p class="hint">${t('ask_1')}</p>
+  <div class="box"><div class="row" style="align-items:center;justify-content:space-between"><h4>${t('ask_t')}</h4><button class="btn" data-act="tuto">${ic('spark')} ${t('tu_open')}</button></div><p class="hint">${t('ask_1')}</p>
    <div class="row"><button class="btn gold" data-act="askCopy">${ic('copy')} ${t('ask_copy')}</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">${t('ask_open')}</a></div>
    <textarea id="askP" readonly hidden></textarea>
    <p class="hint">${t('ask_2')}</p><textarea id="askA" placeholder="${esc(t('ask_ph'))}"></textarea>
@@ -636,6 +663,7 @@ const ACT={
  useHook:v=>{const g=S.gen;if(!g)return;S.texts=S.texts.filter(o=>!o.hook);const o=mkText({txt:g.hooks[+v],style:'box',font:'Montserrat',size:48,color:'#2b1b33',bg:'#ffffff',y:.22,start:0,end:Math.min(3,Math.max(1,total())),anim:'pop',hook:1});S.texts.unshift(o);commit();seekTo(.4);renderPanel();renderTL();toast('✓')},
  copy:v=>{const g=S.gen;if(!g)return;const s=v==='cap'?g.caption:v==='tags'?g.tags.join(' '):g.caption+'\n\n'+g.tags.join(' ');
    (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast(t('copied'))).catch(()=>{const ta=$('#capTx');if(ta){ta.value=s;ta.removeAttribute('readonly');ta.focus();ta.select()}toast(t('copy_fail'))})},
+ tuto:()=>openTuto(),
  askCopy:()=>{const s=buildPrompt(),ta=$('#askP');(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast(t('copied'))).catch(()=>{if(ta){ta.hidden=false;ta.value=s;ta.focus();ta.select()}toast(t('ask_manual'))})},
  askImport:()=>{const v=($('#askA')||{}).value;if(parseAnswer(v)){toast(t('ask_ok'));renderPanel();draw()}else toast(t('ask_bad'))},
  skin:v=>{document.body.dataset.skin=v;store.set('aw.skin',v);renderPanel()},
@@ -685,6 +713,22 @@ async function genAI(){if(!SAMPLE||aiBusy)return;aiBusy=true;renderPanel();
   catch(e){toast(e&&e.code==='rate_limited'?t('rate'):t('ai_err'));if(e&&e.code==='not_granted')SAMPLE=null}
   aiBusy=false;if(tab==='viral')renderPanel()}
 
+/* ---------- tutorial ---------- */
+function tuIll(i){const s=(x)=>`<div class="ill"><div class="scr">${x}</div></div>`;
+  return [s(`<b>Claude</b><div class="m-in">${t('m_mail')}</div><div class="m-b tap">${t('m_sign')}</div><div class="m-in" style="opacity:.6">Google</div>`),
+  s(`<b>AraWork · Viral</b><div class="m-row"><span class="m-b" style="padding:3px 7px">TikTok</span><span class="m-in" style="padding:3px 7px">Reels</span></div><div class="m-in tap">${t('m_topic')}</div><div class="m-in">${t('m_niche')}</div><div class="m-in">${t('m_tone')}</div>`),
+  s(`<b>AraWork · Viral</b><div class="m-in">${t('m_topic')}</div><div class="m-b m-g tap">${t('ask_copy')}</div><div class="m-in" style="text-align:center">${t('ask_open')}</div>`),
+  s(`<b>Claude</b><div style="height:62px"></div><div class="m-row"><div class="m-in" style="flex:1">${t('m_msg')}</div><div class="m-b tap" style="padding:5px 8px">↑</div></div>`),
+  s(`<b>Claude</b><div class="m-bub m-me">${t('m_msg')}</div><div class="m-bub">${t('m_ans')}</div><div class="m-row"><span class="m-in tap">⧉ ${t('m_copy')}</span></div>`),
+  s(`<b>AraWork · Viral</b><div class="m-in" style="height:46px">${t('m_paste')}</div><div class="m-b tap">${t('ask_import')}</div>`),
+  s(`<b>AraWork</b><div class="m-in tap">POV : …</div><div class="m-in">Mon secret…</div><div class="m-row" style="flex-wrap:wrap"><span class="m-bub" style="padding:3px 6px">#glowup</span><span class="m-bub" style="padding:3px 6px">#fyp</span></div>`)][i]}
+let tuI=0;
+function openTuto(){tuI=0;mshow(`<h3>${t('tu_t')}</h3><div class="tu" id="tu">${[1,2,3,4,5,6,7].map(n=>`<div><div class="hint">${t('tu_step')} ${n} / 7</div>${tuIll(n-1)}<h4>${t('tu'+n)}</h4><p>${t('tu'+n+'p')}</p></div>`).join('')}</div>
+  <div class="dots" id="tuD">${[0,1,2,3,4,5,6].map(i=>`<i${i?'':' class="on"'}></i>`).join('')}</div>
+  <div class="row" style="justify-content:space-between"><button class="btn" data-x="tuP">${ic('left')} ${t('tu_prev')}</button><button class="btn pri" data-x="tuN" id="tuN">${t('tu_next')} ${ic('right')}</button></div>`);
+  const tu=$('#tu');tu.addEventListener('scroll',()=>{const i=Math.round(tu.scrollLeft/tu.clientWidth);if(i!==tuI){tuI=i;tuSync()}},{passive:true});store.set('aw.tuto','1')}
+function tuSync(){$$('#tuD i').forEach((d,k)=>d.classList.toggle('on',k===tuI));const n=$('#tuN');if(n)n.innerHTML=tuI===6?t('tu_go'):`${t('tu_next')} ${ic('right')}`}
+function tuGo(i){const tu=$('#tu');if(!tu)return;tuI=clamp(i,0,6);tu.children[tuI].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});tuSync()}
 /* ---------- export ---------- */
 function pickMime(){if(!window.MediaRecorder)return'';for(const m of['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))return m;return''}
 const modal=$('#modal'),mbox=$('#mbox');
@@ -711,7 +755,8 @@ function canShare(){try{return !!(exBlob&&navigator.canShare&&navigator.canShare
 const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`};
 async function saveFile(data,name){if(!DL){try{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast(t('saved'))}catch(e){toast(t('save_err'))}return}try{await DL.save({filename:name,data});toast(t('saved'))}catch(e){const c=e&&e.code;toast(c==='declined'?t('declined'):c==='host_unavailable'?t('host_un'):c==='rate_limited'?t('rate'):t('save_err'))}}
 modal.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b){if(e.target===modal&&!exporting)mhide();return}const x=b.dataset.x;
-  if(x==='q'){exQ=+b.dataset.v;openExport()}else if(x==='go')startExport();else if(x==='close')mhide();
+  if(x==='tuP')tuGo(tuI-1);else if(x==='tuN'){if(tuI>=6){mhide();const a=$('#askA');if(a)a.scrollIntoView({behavior:'smooth',block:'center'})}else tuGo(tuI+1)}
+  else if(x==='q'){exQ=+b.dataset.v;openExport()}else if(x==='go')startExport();else if(x==='close')mhide();
   else if(x==='cancel'){playing=false;pauseAll();if(rec){rec.onstop=null;try{rec.stop()}catch(e){}}endExportState();mhide()}
   else if(x==='save'&&exBlob)saveFile(exBlob,`AraWork-${stamp()}.${exExt}`);
   else if(x==='share'&&exBlob)navigator.share({files:[exFile()],title:'AraWork'}).catch(()=>{});
@@ -731,7 +776,7 @@ $('#bUndo').onclick=()=>{if(hi>0){hi--;restore(hist[hi]);updUndo()}};$('#bRedo')
 $('#fmt').onchange=e=>{S.fmt=e.target.value;resize();commit();draw();if(tab==='viral')renderPanel()};
 $('#bLang').onclick=()=>setLang(lang==='fr'?'en':'fr');
 $('#bExport').onclick=openExport;
-document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();playing?pause():play()}
+document.addEventListener('keydown',e=>{if(!modal.hidden&&$('#tu')){if(e.key==='ArrowRight')tuGo(tuI+1);if(e.key==='ArrowLeft')tuGo(tuI-1);if(e.key==='Escape')mhide();return}if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();playing?pause():play()}
   if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();(e.shiftKey?$('#bRedo'):$('#bUndo')).click()}if((e.key==='Delete'||e.key==='Backspace')&&sel){if(sel.k==='clip')ACT.del();else ACT.oDel()}});
 window.addEventListener('resize',renderTLsoon);
 $('#bUndo').innerHTML=ic('undo');$('#bRedo').innerHTML=ic('redo');$('#bSplit').innerHTML=ic('split');$('#exIc').innerHTML=ic('down');
