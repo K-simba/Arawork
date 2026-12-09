@@ -136,7 +136,7 @@ header select{min-height:44px;border-radius:14px;border:1px solid var(--line);ba
 .ph::before{content:"";position:absolute;top:0;left:-6px;width:14px;height:14px;border-radius:50%;background:var(--metal);box-shadow:0 2px 6px rgba(0,0,0,.3)}
 </style>
 <section class="card tlw">
-  <div class="tlh"><span data-t="timeline">Timeline</span><small id="tot"></small><span class="sp"></span>
+  <div class="tlh"><span data-t="timeline">Timeline</span><small id="tot"></small><small id="svst"></small><span class="sp"></span>
     <button class="btn ib" id="zOut" aria-label="zoom -">−</button><button class="btn ib" id="zIn" aria-label="zoom +">+</button></div>
   <div class="tl" id="tl"><div class="tli" id="tli"><div class="ruler" id="ruler"></div><div class="trk" id="trkC"></div><div class="trk2" id="trkO"></div><div class="ph" id="ph"></div></div></div>
 </section>
@@ -266,6 +266,7 @@ tpl_glow:"Glow Up",tpl_dreamy:"Rêveuse",tpl_ba:"Avant / Après",tpl_hook:"Accro
 d_glow:"Flash + texte doré",d_dreamy:"Lavande, flou, chrome",d_ba:"Rideau, 2 étiquettes",d_hook:"Zoom, bulle, 1,5 s",d_vlog:"Pastel, fondu",d_luxe:"Or, vignette",d_snap:"Givre, glissement",d_fast:"1 s par photo, glitch",d_neon:"Ciné, tourbillon",
 before:"AVANT",after:"APRÈS",
 ask_t:"Demander à Claude (gratuit)",ask_1:"1. Copie la demande, colle-la dans l’appli Claude avec ton propre compte (gratuit).",ask_copy:"Copier la demande",ask_open:"Ouvrir Claude",ask_2:"2. Copie toute la réponse de Claude et colle-la ici :",ask_ph:"Colle la réponse de Claude ici…",ask_import:"Importer la réponse",ask_ok:"Réponse importée !",ask_bad:"Je n’ai pas trouvé d’accroches ni de hashtags dans ce texte. Copie bien toute la réponse de Claude.",ask_manual:"Sélectionne la demande ci-dessous et copie-la.",
+restored:"Projet retrouvé ✓",sv_ok:"Sauvegardé ✓",sv_err:"Sauvegarde impossible",sv_full:"Mémoire du téléphone pleine : sauvegarde impossible.",np:"Nouveau projet",np_confirm:"Touche encore pour tout effacer",np_done:"Nouveau projet prêt",sv_hint:"Ton projet est sauvegardé automatiquement sur ce téléphone : tu peux fermer l’appli et reprendre plus tard.",
 tu_open:"Voir le tutoriel",tu_t:"Tutoriel : AraWork + Claude",tu_prev:"Précédent",tu_next:"Suivant",tu_go:"C’est parti !",tu_step:"Étape",
 tu1:"Crée ton compte Claude gratuit",tu1p:"Une seule fois : télécharge l’appli Claude (Play Store ou App Store) ou va sur claude.ai, puis inscris-toi gratuitement avec ton e-mail ou ton compte Google.",
 tu2:"Décris ta vidéo",tu2p:"Dans AraWork, onglet Viral : choisis ta plateforme, écris le sujet de ta vidéo, puis ta niche et ton ton.",
@@ -309,6 +310,7 @@ tpl_glow:"Glow Up",tpl_dreamy:"Dreamy",tpl_ba:"Before / After",tpl_hook:"3 s hoo
 d_glow:"Flash + gold text",d_dreamy:"Lavender, blur, chrome",d_ba:"Wipe, 2 labels",d_hook:"Zoom, bubble, 1.5 s",d_vlog:"Pastel, fade",d_luxe:"Gold, vignette",d_snap:"Frost, slide",d_fast:"1 s per photo, glitch",d_neon:"Cine, swirl",
 before:"BEFORE",after:"AFTER",
 ask_t:"Ask Claude (free)",ask_1:"1. Copy the request and paste it into the Claude app with your own (free) account.",ask_copy:"Copy the request",ask_open:"Open Claude",ask_2:"2. Copy Claude’s whole answer and paste it here:",ask_ph:"Paste Claude’s answer here…",ask_import:"Import answer",ask_ok:"Answer imported!",ask_bad:"I couldn’t find hooks or hashtags in that text. Make sure you copy Claude’s whole answer.",ask_manual:"Select the request below and copy it.",
+restored:"Project restored ✓",sv_ok:"Saved ✓",sv_err:"Can’t save",sv_full:"Phone storage is full: can’t save.",np:"New project",np_confirm:"Tap again to erase everything",np_done:"New project ready",sv_hint:"Your project is saved automatically on this phone: you can close the app and pick up later.",
 tu_open:"Watch the tutorial",tu_t:"Tutorial: AraWork + Claude",tu_prev:"Previous",tu_next:"Next",tu_go:"Let’s go!",tu_step:"Step",
 tu1:"Create your free Claude account",tu1p:"Only once: download the Claude app (Play Store or App Store) or go to claude.ai, then sign up for free with your email or Google account.",
 tu2:"Describe your video",tu2p:"In AraWork, Viral tab: pick your platform, write your video topic, then your niche and tone.",
@@ -367,8 +369,8 @@ const cdur=c=>c.type==='video'?Math.max(.1,(c.out-c.in)/c.speed):c.dur;
 const total=()=>S.clips.reduce((a,c)=>a+cdur(c),0);
 function clipAt(T){let acc=0;const n=S.clips.length;for(let i=0;i<n;i++){const c=S.clips[i],d=cdur(c);if(T<acc+d||i===n-1)return{i,c,lt:Math.min(d,T-acc),acc};acc+=d}return null}
 let hist=[],hi=-1;
-function commit(){hist=hist.slice(0,hi+1);hist.push(JSON.stringify(S));if(hist.length>80)hist.shift();hi=hist.length-1;updUndo()}
-function restore(j){S=JSON.parse(j);if(sel&&!selObj(sel.k==='clip'?'clip':null))sel=null;applyAudio();resize();renderAll()}
+function commit(){hist=hist.slice(0,hi+1);hist.push(JSON.stringify(S));if(hist.length>80)hist.shift();hi=hist.length-1;updUndo();autosave()}
+function restore(j){S=JSON.parse(j);autosave();if(sel&&!selObj(sel.k==='clip'?'clip':null))sel=null;applyAudio();resize();renderAll()}
 function updUndo(){$('#bUndo').disabled=hi<=0;$('#bRedo').disabled=hi>=hist.length-1;$('#bUndo').style.opacity=hi<=0?.45:1;$('#bRedo').style.opacity=hi>=hist.length-1?.45:1}
 function selObj(kind){if(!sel)return null;if(kind==='clip')return sel.k==='clip'?S.clips.find(c=>c.id===sel.id):null;if(sel.k==='text')return S.texts.find(o=>o.id===sel.id);if(sel.k==='st')return S.stickers.find(o=>o.id===sel.id);return null}
 
@@ -476,19 +478,41 @@ function initDemo(){[['#ffc2df','#e7c9ff','#ffe9c9',3],['#d8c6ff','#bcd6ff','#ff
   S.stickers.push({id:nid(),kind:'st',ch:'✨',badge:false,size:110,x:.78,y:.14,start:0,end:7.5,anim:'float',rot:0})}
 function mkText(p){return Object.assign({id:nid(),kind:'text',txt:t('new_text'),style:'classic',font:'Quicksand',color:'#ffffff',bg:'#ffffff',size:64,x:.5,y:.35,start:0,end:3,anim:'pop',rot:0},p)}
 const once=(el,ev,ms)=>new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;el.removeEventListener(ev,f);r()}};el.addEventListener(ev,f);setTimeout(f,ms)});
+async function mkMedia(mid,type,blob,name){const url=URL.createObjectURL(blob);
+  if(type==='image'){const img=new Image();img.src=url;try{await img.decode()}catch(e){await once(img,'load',3000)}media[mid]={type,el:img,thumb:url,name,blob};return media[mid]}
+  if(type==='video'){const v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=url;$('#bin').appendChild(v);await once(v,'loadedmetadata',8000);const d=isFinite(v.duration)&&v.duration>0?v.duration:5;
+    const m=media[mid]={type,el:v,thumb:'',name,dur:d,blob};hookAudio(mid);v.addEventListener('seeked',()=>{if(!playing)draw()});
+    try{v.currentTime=Math.min(.2,d/2);await once(v,'seeked',3000);m.thumb=thumbOf(v)}catch(e){}return m}
+  const a=new Audio();a.preload='auto';a.src=url;await once(a,'loadedmetadata',8000);media[mid]={type:'audio',el:a,name,dur:isFinite(a.duration)?a.duration:60,blob};hookAudio(mid);return media[mid]}
 async function addFiles(list){ensureAudio();const files=[...list];if(!files.length)return;
   if(S.clips.some(c=>media[c.mid]&&media[c.mid].demo)){S.clips=S.clips.filter(c=>!(media[c.mid]&&media[c.mid].demo));S.texts=[];S.stickers=[];$('#demoNote').hidden=true}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   toast('…');
-  for(const f of files){const url=URL.createObjectURL(f),mid=nid();
-    if(f.type.startsWith('image/')){const img=new Image();img.src=url;try{await img.decode()}catch(e){await once(img,'load',3000)}media[mid]={type:'image',el:img,thumb:url,name:f.name};S.clips.push({id:nid(),mid,type:'image',dur:S.photoDur,in:0,out:0,speed:1,vol:1,filter:'original',kb:true,fit:'cover'})}
-    else if(f.type.startsWith('video/')){const v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=url;$('#bin').appendChild(v);await once(v,'loadedmetadata',8000);const d=isFinite(v.duration)&&v.duration>0?v.duration:5;
-      media[mid]={type:'video',el:v,thumb:'',name:f.name,dur:d};hookAudio(mid);v.addEventListener('seeked',()=>{if(!playing)draw()});
-      try{v.currentTime=Math.min(.2,d/2);await once(v,'seeked',3000);media[mid].thumb=thumbOf(v)}catch(e){}
-      S.clips.push({id:nid(),mid,type:'video',dur:d,in:0,out:d,speed:1,vol:1,filter:'original',kb:false,fit:'cover'})}
-  }
+  for(const f of files){const type=f.type.startsWith('image/')?'image':f.type.startsWith('video/')?'video':null;if(!type)continue;const mid=nid(),m=await mkMedia(mid,type,f,f.name);
+    S.clips.push(type==='image'?{id:nid(),mid,type,dur:S.photoDur,in:0,out:0,speed:1,vol:1,filter:'original',kb:true,fit:'cover'}:{id:nid(),mid,type,dur:m.dur,in:0,out:m.dur,speed:1,vol:1,filter:'original',kb:false,fit:'cover'})}
   commit();renderAll();seekTo(T)}
-async function addMusic(f){if(!f)return;ensureAudio();const url=URL.createObjectURL(f),a=new Audio();a.preload='auto';a.src=url;await once(a,'loadedmetadata',8000);const mid=nid();media[mid]={type:'audio',el:a,name:f.name,dur:isFinite(a.duration)?a.duration:60};hookAudio(mid);
+async function addMusic(f){if(!f)return;ensureAudio();const mid=nid();await mkMedia(mid,'audio',f,f.name);
   S.music={mid,vol:.8,off:0,fin:.5,fout:1.5,name:f.name};commit();renderPanel()}
+
+/* ---------- autosave (IndexedDB, on this device) ---------- */
+let DB=null,svT=0,saving=false,again=false;
+function idb(){return new Promise(res=>{try{const r=indexedDB.open('arawork',1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('media'))d.createObjectStore('media');if(!d.objectStoreNames.contains('proj'))d.createObjectStore('proj')};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}})}
+function rq(store,mode,fn){return new Promise((res,rej)=>{try{const tr=DB.transaction(store,mode),q=fn(tr.objectStore(store));tr.oncomplete=()=>res(q&&q.result);tr.onerror=tr.onabort=()=>rej(tr.error)}catch(e){rej(e)}})}
+function setSave(s){const el=$('#svst');if(el)el.textContent=s?' · '+t(s):''}
+function autosave(){clearTimeout(svT);svT=setTimeout(saveNow,700)}
+async function saveNow(){if(!DB||exporting)return;if(saving){again=true;return}
+  const refs=new Set(S.clips.map(c=>c.mid));if(S.music)refs.add(S.music.mid);if([...refs].some(k=>media[k]&&media[k].demo))return;
+  saving=true;try{for(const k of refs){const m=media[k];if(m&&!m.saved&&m.blob){await rq('media','readwrite',s=>s.put({type:m.type,name:m.name,blob:m.blob,dur:m.dur||0},k));m.saved=true}}
+    await rq('proj','readwrite',s=>s.put({S:JSON.stringify(S),at:Date.now()},'cur'));
+    const keys=await rq('media','readonly',s=>s.getAllKeys());for(const k of keys||[])if(!refs.has(k)){await rq('media','readwrite',s=>s.delete(k));if(media[k])media[k].saved=false}
+    setSave('sv_ok')}catch(e){setSave('sv_err');if(e&&e.name==='QuotaExceededError')toast(t('sv_full'))}
+  saving=false;if(again){again=false;saveNow()}}
+async function loadSaved(){if(!DB)return false;try{const p=await rq('proj','readonly',s=>s.get('cur'));if(!p||!p.S)return false;const s=JSON.parse(p.S);if(!s.clips||!s.clips.length)return false;
+  const refs=new Set(s.clips.map(c=>c.mid));if(s.music)refs.add(s.music.mid);
+  for(const k of refs){const r=await rq('media','readonly',st=>st.get(k));if(!r||!r.blob)continue;const m=await mkMedia(k,r.type,r.blob,r.name);m.saved=true;if(r.dur&&r.type!=='image')m.dur=r.dur}
+  s.clips=s.clips.filter(c=>media[c.mid]);if(s.music&&!media[s.music.mid])s.music=null;if(!s.clips.length)return false;S=Object.assign(S,s);return true}catch(e){return false}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearTimeout(svT);saveNow()}});
+window.addEventListener('pagehide',()=>{clearTimeout(svT);saveNow()});
 
 /* ---------- audio ---------- */
 let AC=null,master=null,dest=null;
@@ -562,7 +586,8 @@ function pMedia(){const c=selObj('clip'),demo=S.clips.some(k=>media[k.mid]&&medi
     h+=`<div class="chips">${chip('fit','cover',t('fit_cover'),c.fit!=='contain')}${chip('fit','contain',t('fit_contain'),c.fit==='contain')}</div>
     <div class="row"><button class="btn ib" data-act="mv" data-v="-1" aria-label="${t('left')}">${ic('left')}</button><button class="btn ib" data-act="mv" data-v="1" aria-label="${t('right')}">${ic('right')}</button><button class="btn" data-act="split">${ic('split')} ${t('split')}</button><button class="btn" data-act="dup">${ic('copy')} ${t('dup')}</button><button class="btn" data-act="del">${ic('trash')} ${t('del')}</button></div></div>`}
   else h+=`<p class="hint">${t('pick_clip')}</p>`;
-  h+=`<div class="box">${rg(t('all_photos'),'s.photoDur',.5,8,.1,S.photoDur,' s')}<button class="btn" data-act="photosDur">${t('apply')}</button></div>`;return h}
+  h+=`<div class="box">${rg(t('all_photos'),'s.photoDur',.5,8,.1,S.photoDur,' s')}<button class="btn" data-act="photosDur">${t('apply')}</button></div>`;
+  h+=`<div class="box"><p class="hint">${t('sv_hint')}</p><button class="btn" data-act="newProj">${ic('plus')} ${t('np')}</button></div>`;return h}
 function pText(){const o=selObj();let h=`<h4>${t('add_text')}</h4><div class="chips">${STY.map(s=>chip('addText',s,t('s_'+s),false)).join('')}</div>`;
   if(S.texts.length)h+=`<div class="chips">${S.texts.map(x=>chip('selOv',x.id,(x.txt||'…').replace(/\n/g,' ').slice(0,18),sel&&sel.id===x.id)).join('')}</div>`;
   if(o&&o.kind==='text'){const tot=total().toFixed(1);h+=`<div class="box"><textarea data-k="o.txt" aria-label="texte">${esc(o.txt)}</textarea>
@@ -664,6 +689,8 @@ const ACT={
  copy:v=>{const g=S.gen;if(!g)return;const s=v==='cap'?g.caption:v==='tags'?g.tags.join(' '):g.caption+'\n\n'+g.tags.join(' ');
    (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast(t('copied'))).catch(()=>{const ta=$('#capTx');if(ta){ta.value=s;ta.removeAttribute('readonly');ta.focus();ta.select()}toast(t('copy_fail'))})},
  tuto:()=>openTuto(),
+ newProj:(v,b)=>{if(!b.dataset.armed){b.dataset.armed='1';b.textContent=t('np_confirm');setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.innerHTML=ic('plus')+' '+t('np')}},4000);return}
+   if(playing)pause();pauseAll();S.clips=[];S.texts=[];S.stickers=[];S.music=null;S.gen=null;S.topic='';sel=null;T=0;$('#demoNote').hidden=true;hist=[];hi=-1;commit();renderAll();saveNow();toast(t('np_done'))},
  askCopy:()=>{const s=buildPrompt(),ta=$('#askP');(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast(t('copied'))).catch(()=>{if(ta){ta.hidden=false;ta.value=s;ta.focus();ta.select()}toast(t('ask_manual'))})},
  askImport:()=>{const v=($('#askA')||{}).value;if(parseAnswer(v)){toast(t('ask_ok'));renderPanel();draw()}else toast(t('ask_bad'))},
  skin:v=>{document.body.dataset.skin=v;store.set('aw.skin',v);renderPanel()},
@@ -785,7 +812,8 @@ $('#bUndo').innerHTML=ic('undo');$('#bRedo').innerHTML=ic('redo');$('#bSplit').i
 const th=document.documentElement.dataset.theme,dark=th==='dark'||(th!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
 document.body.dataset.skin=store.get('aw.skin')||(dark?'nuit':'rose');
 $$('#splash [data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===lang);b.onclick=()=>{setLang(b.dataset.lang);$('#splash').classList.add('out');ensureAudio();setTimeout(()=>$('#splash').hidden=true,500)}});
-resize();initDemo();commit();setLang(lang);updPlay();
+resize();setLang(lang);updPlay();
+(async()=>{DB=await idb();const ok=await loadSaved();if(!ok)initDemo();resize();hist=[];hi=-1;commit();renderAll();if(ok){toast(t('restored'));setSave('sv_ok')}})();
 if(document.fonts)Promise.all(Object.keys(FW).map(f=>document.fonts.load(`${FW[f]} 40px "${f}"`))).then(draw).catch(()=>{});
 if('serviceWorker' in navigator&&/github\.io$|^localhost$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 if(window.claude&&typeof window.claude.use==='function'){window.claude.use('downloads').then(d=>{DL=d}).catch(()=>{});window.claude.use('sample').then(s=>{SAMPLE=s;if(s&&tab==='viral')renderPanel()}).catch(()=>{})}
