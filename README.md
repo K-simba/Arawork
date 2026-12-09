@@ -29,6 +29,7 @@ AraWork s'ouvre alors en plein écran, avec son icône, et fonctionne même hors
 
 | Version | Nom | Nouveautés |
 |---|---|---|
+| 2.0.1 | Sceau | Protection : tous droits réservés |
 | 2.0.0 | Studio Série | Mes modèles · Création en série · Claude en une fois · File d'export · Journal + infos version · Tutos rapides |
 | 1.5.0 | Atelier | Mes projets (plusieurs projets) |
 | 1.4.0 | Écrin | Sauvegarde automatique sur le téléphone |
@@ -42,3 +43,7 @@ La version installée est visible dans l'appli : **Style → Informations**.
 ## Mises à jour
 
 Le code tient dans `index.html`. Chaque mise à jour poussée sur `main` est publiée automatiquement par GitHub Pages ; l'appli installée la récupère à l'ouverture suivante.
+
+## Licence
+
+© 2026 K-Simba — **Tous droits réservés.** Utilisation de l'application autorisée via le site officiel ; copie, modification et redistribution interdites sans autorisation écrite. Voir [LICENSE](LICENSE).
