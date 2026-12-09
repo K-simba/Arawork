@@ -6,7 +6,7 @@
 
 ## Installer l'application sur ton téléphone
 
-Ouvre **https://k-simba.github.io/arawork/** puis :
+Ouvre **https://k-simba.github.io/Arawork/** puis :
 
 - **Android (Chrome)** : menu ⋮ → *Installer l'application* (ou *Ajouter à l'écran d'accueil*).
 - **iPhone (Safari)** : bouton Partager → *Sur l'écran d'accueil*.
