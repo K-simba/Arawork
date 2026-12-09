@@ -1,6 +1,6 @@
 // AraWork service worker — hors ligne + mises à jour automatiques.
 // Change VERSION à chaque mise à jour pour forcer le rafraîchissement.
-const VERSION = 'arawork-v4';
+const VERSION = 'arawork-v5';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
