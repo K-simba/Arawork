@@ -29,6 +29,7 @@ AraWork s'ouvre alors en plein écran, avec son icône, et fonctionne même hors
 
 | Version | Nom | Nouveautés |
 |---|---|---|
+| 2.3.0 | Objectif | Caméra intégrée (photo et vidéo en direct) |
 | 2.2.0 | Mélodie | Mélodie d'ouverture originale |
 | 2.1.0 | Aurore | Nouvelle ouverture animée et nouveau logo |
 | 2.0.1 | Sceau | Protection : tous droits réservés |

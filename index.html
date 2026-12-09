@@ -84,6 +84,25 @@ button,input,select,textarea{font:inherit;color:inherit}
 .spsnd{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid rgba(201,157,85,.65);background:rgba(255,255,255,.75);display:grid;place-items:center;color:#a97f39;cursor:pointer;opacity:0;animation:rise .6s .5s forwards}
 .spsnd.wait::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #d9b46a;animation:pu 1.6s infinite}
 .splash.skip .spsnd{animation:none;opacity:1;transform:none}
+.camx{position:fixed;inset:0;z-index:46;background:#0d0910;color:#fff;overflow:hidden;font-family:Quicksand,sans-serif}.camx[hidden]{display:none}
+.camx video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.camx video.mir{transform:scaleX(-1)}
+.camx .tn2{position:absolute;inset:0;mix-blend-mode:soft-light;pointer-events:none}
+.camx .grd{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 33.1%,rgba(255,255,255,.45) 33.3%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.45) 66.7%,transparent 66.9%),linear-gradient(transparent 33.1%,rgba(255,255,255,.45) 33.3%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.45) 66.7%,transparent 66.9%)}
+.ctop{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:max(12px,env(safe-area-inset-top)) 14px 24px;background:linear-gradient(rgba(0,0,0,.45),transparent)}
+.cbtn{position:relative;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);font-weight:800;font-size:13px}
+.cbtn.on{background:var(--metal);color:#3a2808;border-color:transparent}
+.crec{flex:1;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}.crec i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff4f8b;margin-right:6px;animation:pu 1s infinite}
+.cbot{position:absolute;left:0;right:0;bottom:0;display:grid;gap:12px;padding:30px 14px max(18px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.cfl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.cfl button{flex:none;min-height:36px;padding:4px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-weight:700;cursor:pointer}.cfl button.on{background:var(--metal);color:#3a2808;border-color:transparent}
+.cmode{display:flex;gap:8px;justify-content:center}.cmode button{min-height:36px;padding:4px 16px;border-radius:99px;border:0;background:none;color:rgba(255,255,255,.75);font-weight:800;cursor:pointer}.cmode button.on{background:#fff;color:#3b2342}
+.crow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.shut{width:80px;height:80px;border-radius:50%;border:4px solid #fff;background:none;padding:6px;cursor:pointer;justify-self:center}.shut i{display:block;width:100%;height:100%;border-radius:50%;background:#fff;transition:.25s}
+.shut.v i{background:linear-gradient(135deg,#f29ac6,#a98bea)}.shut.rec i{border-radius:12px;transform:scale(.55);background:#ff4f8b}
+.cshots{display:flex;align-items:center;gap:6px;min-height:52px}.cshots img{width:44px;height:58px;border-radius:9px;object-fit:cover;border:2px solid #fff}.cshots b{font-size:13px}
+.cadd{justify-self:end;min-height:46px;padding:6px 16px;border-radius:99px;border:0;background:var(--metal);color:#3a2808;font-weight:800;cursor:pointer}.cadd:disabled{opacity:.35}
+.ccd{position:absolute;inset:0;display:grid;place-items:center;font:400 120px Marcellus,serif;color:#fff;text-shadow:0 6px 30px rgba(169,127,57,.8);pointer-events:none}
+.cflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.cflash.go{animation:fl .35s ease-out}@keyframes fl{0%{opacity:.9}to{opacity:0}}
+.cerr{position:absolute;inset:0;display:grid;place-content:center;gap:12px;padding:24px;text-align:center}
 .hemb{width:34px;height:34px;flex:none;filter:drop-shadow(0 3px 6px rgba(169,127,57,.35))}
 .brand{display:flex;align-items:center;gap:8px}
 .splash p{margin:0;color:#7a6383}
@@ -292,6 +311,8 @@ textarea{min-height:76px;resize:vertical}
 <div class="toast" id="toast"></div>
 <div id="bin"></div>
 <input type="file" id="fMedia" accept="image/*,video/*" multiple hidden>
+<input type="file" id="fCapP" accept="image/*" capture="environment" hidden>
+<input type="file" id="fCapV" accept="video/*" capture="environment" hidden>
 <input type="file" id="fMusic" accept="audio/*,video/mp4" hidden>
 
 <script>
@@ -341,7 +362,7 @@ my_t:"Mes modèles",my_hint:"Enregistre le style du projet ouvert (textes, coule
 batch:"Création en série",b_pick:"Choisir photos & vidéos",b_sel:"médias sélectionnés",b_per:"Plans par vidéo",b_vids:"vidéos",b_style:"Style",b_none:"Aucun",b_hooks:"Accroches",b_auto:"Automatiques",b_list:"Ma liste",b_list_ph:"Une accroche par ligne",b_name:"Nom de la série",b_order:"Ordre",b_inorder:"Dans l’ordre",b_shuffle:"Mélangé",b_go:"Créer",b_making:"Création en cours…",b_done:"vidéos créées",b_need:"Choisis d’abord tes médias.",b_hint:"Chaque vidéo devient un projet normal que tu peux retoucher.",serie:"Série",
 ask_batch:"Copier la demande pour toute la série",ask_bok:"Série mise à jour",
 q_sel:"Exporter la sélection",q_all:"Tout sélectionner",q_series:"Sélectionner la série",q_ready:"Vidéos prêtes",q_done:"vidéos exportées",ready:"Vidéo prête",q_shareall:"Tout partager",q_hint:"Garde l’écran allumé : les vidéos s’exportent l’une après l’autre.",q_none:"Coche au moins un projet.",q_of:"sur",
-info:"Informations",snd:"Mélodie d’ouverture",snd_on:"Activée",snd_off:"Désactivée",snd_play:"Écouter",rights:"Tous droits réservés. Copie et modification interdites sans autorisation.",version:"Version",upd:"Mise à jour du",log:"Journal des mises à jour",log_new:"Nouveau",log_all:"Voir tout le journal",see_projects:"Voir mes projets",b_export:"Exporter toute la série",b_claude:"Demander à Claude pour la série",tu_see:"Voir le tuto",tu_try:"Essayer",whatsnew:"Nouveautés",restored:"Projet retrouvé ✓",sv_ok:"Sauvegardé ✓",sv_err:"Sauvegarde impossible",sv_full:"Mémoire du téléphone pleine : sauvegarde impossible.",np:"Nouveau projet",np_done:"Nouveau projet créé",sv_hint:"Tes projets sont sauvegardés automatiquement sur ce téléphone : tu peux fermer l’appli et reprendre plus tard.",proj:"Projet",projs:"Mes projets",p_open:"Ouvrir",p_cur:"En cours",p_copy:"(copie)",p_del_c:"Encore pour supprimer",p_none:"Aucun projet enregistré pour l’instant : importe des photos ou vidéos pour créer ton premier projet.",p_opened:"Projet ouvert",p_clips:"plans",p_clip1:"plan",p_deleted:"Projet supprimé",p_name:"Nom du projet",
+info:"Informations",cam:"Caméra",cam_photo:"Photo",cam_video:"Vidéo",cam_add:"Ajouter",cam_flip:"Changer de caméra",cam_torch:"Lampe",cam_timer:"Retardateur",cam_grid:"Grille",cam_quit:"Encore pour abandonner",cam_fail:"Caméra inaccessible ici. Autorise la caméra pour ce site dans les réglages du navigateur, ou utilise l’appareil photo du téléphone :",cam_native_p:"Appareil photo du téléphone",cam_native_v:"Caméra vidéo du téléphone",cam_added:"prises ajoutées au projet",cam_hint:"Filtre modifiable ensuite dans l’onglet Filtres",snd:"Mélodie d’ouverture",snd_on:"Activée",snd_off:"Désactivée",snd_play:"Écouter",rights:"Tous droits réservés. Copie et modification interdites sans autorisation.",version:"Version",upd:"Mise à jour du",log:"Journal des mises à jour",log_new:"Nouveau",log_all:"Voir tout le journal",see_projects:"Voir mes projets",b_export:"Exporter toute la série",b_claude:"Demander à Claude pour la série",tu_see:"Voir le tuto",tu_try:"Essayer",whatsnew:"Nouveautés",restored:"Projet retrouvé ✓",sv_ok:"Sauvegardé ✓",sv_err:"Sauvegarde impossible",sv_full:"Mémoire du téléphone pleine : sauvegarde impossible.",np:"Nouveau projet",np_done:"Nouveau projet créé",sv_hint:"Tes projets sont sauvegardés automatiquement sur ce téléphone : tu peux fermer l’appli et reprendre plus tard.",proj:"Projet",projs:"Mes projets",p_open:"Ouvrir",p_cur:"En cours",p_copy:"(copie)",p_del_c:"Encore pour supprimer",p_none:"Aucun projet enregistré pour l’instant : importe des photos ou vidéos pour créer ton premier projet.",p_opened:"Projet ouvert",p_clips:"plans",p_clip1:"plan",p_deleted:"Projet supprimé",p_name:"Nom du projet",
 tu_open:"Voir le tutoriel",tu_t:"Tutoriel : AraWork + Claude",tu_prev:"Précédent",tu_next:"Suivant",tu_go:"C’est parti !",tu_step:"Étape",
 tu1:"Crée ton compte Claude gratuit",tu1p:"Une seule fois : télécharge l’appli Claude (Play Store ou App Store) ou va sur claude.ai, puis inscris-toi gratuitement avec ton e-mail ou ton compte Google.",
 tu2:"Décris ta vidéo",tu2p:"Dans AraWork, onglet Viral : choisis ta plateforme, écris le sujet de ta vidéo, puis ta niche et ton ton.",
@@ -389,7 +410,7 @@ my_t:"My templates",my_hint:"Save the open project’s style (texts, colors, fil
 batch:"Batch creation",b_pick:"Choose photos & videos",b_sel:"media selected",b_per:"Shots per video",b_vids:"videos",b_style:"Style",b_none:"None",b_hooks:"Hooks",b_auto:"Automatic",b_list:"My list",b_list_ph:"One hook per line",b_name:"Series name",b_order:"Order",b_inorder:"In order",b_shuffle:"Shuffled",b_go:"Create",b_making:"Creating…",b_done:"videos created",b_need:"Choose your media first.",b_hint:"Each video becomes a normal project you can edit.",serie:"Series",
 ask_batch:"Copy the request for the whole series",ask_bok:"Series updated",
 q_sel:"Export selection",q_all:"Select all",q_series:"Select the series",q_ready:"Ready videos",q_done:"videos exported",ready:"Video ready",q_shareall:"Share all",q_hint:"Keep the screen on: videos export one after another.",q_none:"Tick at least one project.",q_of:"of",
-info:"About",snd:"Opening melody",snd_on:"On",snd_off:"Off",snd_play:"Listen",rights:"All rights reserved. Copying and modifying are forbidden without permission.",version:"Version",upd:"Update of",log:"Update log",log_new:"New",log_all:"See the full log",see_projects:"See my projects",b_export:"Export the whole series",b_claude:"Ask Claude for the series",tu_see:"See tutorial",tu_try:"Try it",whatsnew:"What’s new",restored:"Project restored ✓",sv_ok:"Saved ✓",sv_err:"Can’t save",sv_full:"Phone storage is full: can’t save.",np:"New project",np_done:"New project created",sv_hint:"Your projects are saved automatically on this phone: you can close the app and pick up later.",proj:"Project",projs:"My projects",p_open:"Open",p_cur:"Current",p_copy:"(copy)",p_del_c:"Again to delete",p_none:"No saved project yet: import photos or videos to create your first project.",p_opened:"Project opened",p_clips:"shots",p_clip1:"shot",p_deleted:"Project deleted",p_name:"Project name",
+info:"About",cam:"Camera",cam_photo:"Photo",cam_video:"Video",cam_add:"Add",cam_flip:"Switch camera",cam_torch:"Torch",cam_timer:"Timer",cam_grid:"Grid",cam_quit:"Again to discard",cam_fail:"Camera unavailable here. Allow the camera for this site in your browser settings, or use the phone’s camera:",cam_native_p:"Phone camera (photo)",cam_native_v:"Phone camera (video)",cam_added:"shots added to the project",cam_hint:"Filter can be changed later in the Filters tab",snd:"Opening melody",snd_on:"On",snd_off:"Off",snd_play:"Listen",rights:"All rights reserved. Copying and modifying are forbidden without permission.",version:"Version",upd:"Update of",log:"Update log",log_new:"New",log_all:"See the full log",see_projects:"See my projects",b_export:"Export the whole series",b_claude:"Ask Claude for the series",tu_see:"See tutorial",tu_try:"Try it",whatsnew:"What’s new",restored:"Project restored ✓",sv_ok:"Saved ✓",sv_err:"Can’t save",sv_full:"Phone storage is full: can’t save.",np:"New project",np_done:"New project created",sv_hint:"Your projects are saved automatically on this phone: you can close the app and pick up later.",proj:"Project",projs:"My projects",p_open:"Open",p_cur:"Current",p_copy:"(copy)",p_del_c:"Again to delete",p_none:"No saved project yet: import photos or videos to create your first project.",p_opened:"Project opened",p_clips:"shots",p_clip1:"shot",p_deleted:"Project deleted",p_name:"Project name",
 tu_open:"Watch the tutorial",tu_t:"Tutorial: AraWork + Claude",tu_prev:"Previous",tu_next:"Next",tu_go:"Let’s go!",tu_step:"Step",
 tu1:"Create your free Claude account",tu1p:"Only once: download the Claude app (Play Store or App Store) or go to claude.ai, then sign up for free with your email or Google account.",
 tu2:"Describe your video",tu2p:"In AraWork, Viral tab: pick your platform, write your video topic, then your niche and tone.",
@@ -410,7 +431,7 @@ left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',down:'<path 
 media:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/>',text:'<path d="M4 7V5h16v2M12 5v14M9 19h6"/>',st:'<path d="M20 12a8 8 0 1 1-8-8h8z"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/><path d="M9 10h.01M15 10h.01"/>',
 filter:'<circle cx="9" cy="9" r="6"/><circle cx="15" cy="15" r="6"/>',trans:'<rect x="2" y="6" width="9" height="12" rx="1.5"/><rect x="13" y="6" width="9" height="12" rx="1.5"/>',music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
 tpl:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
-snd:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>',mute:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 5 6M22 9l-5 6"/>',folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',viral:'<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',style:'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'};
+snd:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>',mute:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 5 6M22 9l-5 6"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="4"/>',flip:'<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',grid3:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',viral:'<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',style:'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'};
 const ic=n=>`<svg viewBox="0 0 24 24" class="ic" aria-hidden="true">${IC[n]}</svg>`;
 
 /* ---------- data ---------- */
@@ -441,8 +462,9 @@ const TPL=[
 const SKINS={rose:['#f29ac6','#a98bea'],lavande:['#c6a3f4','#9ec3f3'],givre:['#93bdf3','#f2a5cd'],champagne:['#e8be72','#ef9fc5'],nacre:['#e3e0ea','#a9bfe6'],nuit:['#2a1d38','#ff9fcf']};
 
 /* ---------- version & update log ---------- */
-const APP={v:'2.2.0',d:'2026-12-09',n:{fr:'Mélodie',en:'Melody'}};
+const APP={v:'2.3.0',d:'2026-12-09',n:{fr:'Objectif',en:'Lens'}};
 const LOG=[
+{v:'2.3.0',n:{fr:'Objectif',en:'Lens'},d:'2026-12-09',it:[['cam','Caméra intégrée : photo et vidéo en direct avec filtres en aperçu, retardateur, grille, lampe et caméra avant/arrière ; les prises vont directement dans le montage.','Built-in camera: live photo and video with filter preview, timer, grid, torch and front/back camera; shots go straight into your edit.']]},
 {v:'2.2.0',n:{fr:'Mélodie',en:'Melody'},d:'2026-12-09',it:[['','Mélodie d’ouverture originale : harpe, clochettes et nappe douce, synchronisées avec l’animation du logo. Touche l’écran ou le bouton son pour l’entendre ; à régler dans Style.','Original opening melody: harp, bells and soft pad, synced with the logo animation. Tap the screen or the sound button to hear it; adjust it in Style.']]},
 {v:'2.1.0',n:{fr:'Aurore',en:'Dawn'},d:'2026-12-09',it:[['','Nouvelle ouverture animée : le logo se dessine, le nom apparaît en lettres d’or, puis l’écran se révèle en fondu dégradé.','New animated opening: the logo draws itself, the name appears in gold letters, then the screen reveals with a gradient fade.'],['','Nouveau logo AraWork, aussi sur l’icône de l’appli et dans l’en-tête.','New AraWork logo, also on the app icon and in the header.']]},
 {v:'2.0.1',n:{fr:'Sceau',en:'Seal'},d:'2026-12-09',it:[['info','Protection : AraWork est la propriété de K-Simba, tous droits réservés (mention dans Style → Informations).','Protection: AraWork is the property of K-Simba, all rights reserved (notice in Style → About).']]},
@@ -476,6 +498,10 @@ const MT={
   [()=>scr(`<b>Mes projets</b><div class="m-row"><span class="m-in tap">☑</span><span>Série 1</span></div><div class="m-row"><span class="m-in">☑</span><span>Série 2</span></div><div class="m-row"><span class="m-in">☑</span><span>Série 3</span></div>`),'Coche tes vidéos','Dans Mes projets, coche les vidéos à exporter, ou « Sélectionner la série ».','Tick your videos','In My projects, tick the videos to export, or “Select the series”.'],
   [()=>scr(`<b>Export</b><div class="m-in">Vidéo 2 sur 20</div><div class="bar"><i style="width:45%"></i></div><div class="m-b tap">Exporter la sélection</div>`),'Lance la file','« Exporter la sélection » : garde l’écran allumé, elles s’exportent l’une après l’autre.','Start the queue','“Export selection”: keep the screen on, they export one after another.'],
   [()=>scr(`<b>Vidéos prêtes</b><div class="m-row"><span>Série 1</span><span class="m-in">⬇</span><span class="m-in">↗</span></div><div class="m-row"><span>Série 2</span><span class="m-in">⬇</span><span class="m-in">↗</span></div><div class="m-b tap">Tout partager</div>`),'Enregistre ou partage','Chaque vidéo prête s’enregistre ou se partage vers TikTok, Insta… même plus tard depuis Mes projets.','Save or share','Each ready video can be saved or shared to TikTok, Insta… even later from My projects.']]},
+ cam:{go:'cam',s:[
+  [()=>scr(`<b>Médias</b><div class="m-b">+ Importer</div><div class="m-b m-g tap">📷 Caméra</div>`),'Ouvre la caméra','Onglet Médias → « Caméra ». Autorise l’accès à la caméra la première fois.','Open the camera','Media tab → “Camera”. Allow camera access the first time.'],
+  [()=>scr(`<b>Caméra</b><div class="m-row"><span class="m-in">Rosé</span><span class="m-in">Glow</span><span class="m-in">Or</span></div><div class="m-row" style="justify-content:center"><span class="m-b" style="padding:4px 8px">Photo</span><span class="m-in">Vidéo</span></div><div class="m-row" style="justify-content:center"><span class="m-b tap" style="width:42px;height:42px;border-radius:50%;padding:0"></span></div>`),'Photo ou vidéo','Choisis Photo ou Vidéo, un filtre, le retardateur si besoin, puis le déclencheur (encore une fois pour arrêter la vidéo).','Photo or video','Pick Photo or Video, a filter, the timer if needed, then the shutter (tap again to stop the video).'],
+  [()=>scr(`<b>Caméra</b><div class="m-row"><span class="m-in">3 prises</span></div><div class="m-b m-g tap">Ajouter (3)</div>`),'Ajoute au montage','« Ajouter » : toutes tes prises arrivent dans la timeline, prêtes à être montées.','Add to your edit','“Add”: all your shots land in the timeline, ready to edit.']]},
  info:{go:'style',s:[
   [()=>scr(`<b>Style → Informations</b><div class="m-bub">AraWork<br><b>Version 2.0.0</b><br>« Studio Série »</div>`),'Ta version','Style → Informations : numéro et nom de la mise à jour. Compare-les avec la personne qui fait les mises à jour.','Your version','Style → About: update number and name. Compare them with whoever makes the updates.'],
   [()=>scr(`<b>Journal</b><div class="m-bub"><b>2.0.0 Studio Série</b><br>Mes modèles · Série…</div><div class="m-in tap">Voir le tuto</div>`),'Le journal','Chaque mise à jour y est listée avec ses nouveautés et un tuto rapide. Il s’ouvre tout seul après une mise à jour.','The log','Every update is listed with its features and a quick tutorial. It opens by itself after an update.']]},
@@ -611,9 +637,10 @@ function initDemo(){[['#ffc2df','#e7c9ff','#ffe9c9',3],['#d8c6ff','#bcd6ff','#ff
   S.stickers.push({id:nid(),kind:'st',ch:'✨',badge:false,size:110,x:.78,y:.14,start:0,end:7.5,anim:'float',rot:0})}
 function mkText(p){return Object.assign({id:nid(),kind:'text',txt:t('new_text'),style:'classic',font:'Quicksand',color:'#ffffff',bg:'#ffffff',size:64,x:.5,y:.35,start:0,end:3,anim:'pop',rot:0},p)}
 const once=(el,ev,ms)=>new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;el.removeEventListener(ev,f);r()}};el.addEventListener(ev,f);setTimeout(f,ms)});
-async function mkMedia(mid,type,blob,name){const url=URL.createObjectURL(blob);
+function fixDur(v){return new Promise(r=>{let done=0;const f=()=>{if(!done&&isFinite(v.duration)&&v.duration>0){done=1;v.removeEventListener('durationchange',f);try{v.currentTime=0}catch(e){}r(v.duration)}};v.addEventListener('durationchange',f);try{v.currentTime=1e101}catch(e){}setTimeout(()=>{if(!done){done=1;r(0)}},3000)})}
+async function mkMedia(mid,type,blob,name,kd){const url=URL.createObjectURL(blob);
   if(type==='image'){const img=new Image();img.src=url;try{await img.decode()}catch(e){await once(img,'load',3000)}media[mid]={type,el:img,thumb:url,name,blob};return media[mid]}
-  if(type==='video'){const v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=url;$('#bin').appendChild(v);await once(v,'loadedmetadata',8000);const d=isFinite(v.duration)&&v.duration>0?v.duration:5;
+  if(type==='video'){const v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=url;$('#bin').appendChild(v);await once(v,'loadedmetadata',8000);let d=isFinite(v.duration)&&v.duration>0?v.duration:0;if(!d){const fd=await fixDur(v);d=kd||fd||5}
     const m=media[mid]={type,el:v,thumb:'',name,dur:d,blob};hookAudio(mid);v.addEventListener('seeked',()=>{if(!playing)draw()});
     try{v.currentTime=Math.min(.2,d/2);await once(v,'seeked',3000);m.thumb=thumbOf(v)}catch(e){}return m}
   const a=new Audio();a.preload='auto';a.src=url;await once(a,'loadedmetadata',8000);media[mid]={type:'audio',el:a,name,dur:isFinite(a.duration)?a.duration:60,blob};hookAudio(mid);return media[mid]}
@@ -651,7 +678,7 @@ async function saveNow(){if(!DB||exporting)return;if(saving){again=true;return}
 function releaseMedia(keep){for(const k in media){if(keep.has(k))continue;const m=media[k];try{if(m.el&&m.el.pause)m.el.pause();if(m.gain)m.gain.disconnect();if(m.type==='video'&&m.el.parentNode)m.el.remove();if(m.el&&typeof m.el.src==='string'&&m.el.src.startsWith('blob:'))URL.revokeObjectURL(m.el.src)}catch(e){}delete media[k]}}
 async function loadProj(id){try{const p=await rq('proj','readonly',s=>s.get(id));if(!p||!p.S)return false;const s=JSON.parse(p.S);s.name=s.name||p.name||'';s.clips=s.clips||[];
   const refs=new Set(s.clips.map(c=>c.mid));if(s.music)refs.add(s.music.mid);
-  for(const k of refs){if(media[k]&&!media[k].demo)continue;const r=await rq('media','readonly',st=>st.get(k));if(!r||!r.blob)continue;const m=await mkMedia(k,r.type,r.blob,r.name);m.saved=true;if(r.dur&&r.type!=='image')m.dur=r.dur}
+  for(const k of refs){if(media[k]&&!media[k].demo)continue;const r=await rq('media','readonly',st=>st.get(k));if(!r||!r.blob)continue;const m=await mkMedia(k,r.type,r.blob,r.name,r.dur);m.saved=true;if(r.dur&&r.type!=='image')m.dur=r.dur}
   s.clips=s.clips.filter(c=>media[c.mid]);if(s.music&&!media[s.music.mid])s.music=null;releaseMedia(refs);
   S=Object.assign(DEF(),s);curId=id;store.set('aw.cur',id);return true}catch(e){return false}}
 async function migrate(){try{const old=await rq('proj','readonly',s=>s.get('cur'));if(!old||!old.S)return;const s=JSON.parse(old.S),id=pid();s.name=s.name||`${t('proj')} 1`;const refs=new Set((s.clips||[]).map(c=>c.mid));if(s.music)refs.add(s.music.mid);
@@ -745,7 +772,7 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');i
 const fmtN=(v,st)=>st<1?(+v).toFixed(st<.1?2:1):Math.round(v);
 const rg=(lb,k,min,max,st,v,u='')=>`<label class="rg"><span>${esc(lb)}</span><input type="range" data-k="${k}" data-u="${u}" min="${min}" max="${max}" step="${st}" value="${v}"><output>${fmtN(v,st)}${u}</output></label>`;
 const chip=(act,v,lb,on,extra='')=>`<button class="chip${on?' on':''}" data-act="${act}" data-v="${esc(v)}" ${extra}>${esc(lb)}</button>`;
-function pMedia(){const c=selObj('clip'),demo=S.clips.some(k=>media[k.mid]&&media[k.mid].demo);let h=`<button class="btn pri" data-act="import">${ic('plus')} ${t('import')}</button>`;if(demo)h+=`<p class="hint">${t('demo')}</p>`;
+function pMedia(){const c=selObj('clip'),demo=S.clips.some(k=>media[k.mid]&&media[k.mid].demo);let h=`<div class="row"><button class="btn pri" data-act="import" style="flex:1">${ic('plus')} ${t('import')}</button><button class="btn gold" data-act="cam">${ic('cam')} ${t('cam')}</button></div>`;if(demo)h+=`<p class="hint">${t('demo')}</p>`;
   if(c){const m=media[c.mid]||{},idx=S.clips.indexOf(c)+1;h+=`<div class="box"><h3>${t('clip')} ${idx} · ${t(c.type==='video'?'video':'photo')} · ${cdur(c).toFixed(1)} s</h3>`;
     if(c.type==='video'){h+=rg(t('tin'),'c.in',0,(m.dur||10).toFixed(1),.1,c.in,' s')+rg(t('tout'),'c.out',0,(m.dur||10).toFixed(1),.1,c.out,' s')+rg(t('speed'),'c.speed',.25,3,.05,c.speed,'×')+rg(t('vol'),'c.vol',0,2,.05,c.vol,'')}
     else h+=rg(t('dur'),'c.dur',.3,15,.1,c.dur,' s')+`<label class="row" style="align-items:center;font-weight:600;font-size:14px"><input type="checkbox" data-k="c.kb" ${c.kb?'checked':''} style="width:22px;height:22px;accent-color:var(--a2)"> ${t('kb')}</label>`;
@@ -858,6 +885,7 @@ const ACT={
  copy:v=>{const g=S.gen;if(!g)return;const s=v==='cap'?g.caption:v==='tags'?g.tags.join(' '):g.caption+'\n\n'+g.tags.join(' ');
    (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast(t('copied'))).catch(()=>{const ta=$('#capTx');if(ta){ta.value=s;ta.removeAttribute('readonly');ta.focus();ta.select()}toast(t('copy_fail'))})},
  snd:v=>{store.set('aw.snd',v);if(v==='0')stopJingle();updSnd();renderPanel()},sndPlay:()=>playJingle(0),
+ cam:()=>openCam(),
  tuto:()=>openTuto(),log:()=>openLog(false),mini:v=>openMini(v),batch:()=>openBatch(),
  mySave:()=>{const n=(($('#myName')||{}).value||'').trim()||`${t('my_t')} ${myT().length+1}`;const a=myT();a.unshift(captureStyle(n));setMyT(a);toast(t('my_saved'));renderPanel()},
  myApply:v=>applyMy(v),
@@ -981,6 +1009,58 @@ const safeName=s=>String(s||'AraWork').replace(/[^\p{L}\p{N} _.-]/gu,'').trim()|
 function exportFile(e){return new File([e.blob],`${safeName(e.name)}.${e.ext}`,{type:e.blob.type||('video/'+e.ext)})}
 async function exportRec(id){try{return await rq('exports','readonly',s=>s.get(id))}catch(e){return null}}
 
+/* ---------- in-app camera ---------- */
+const CAM={stream:null,facing:'environment',mode:'photo',filter:'original',timer:0,rec:null,chunks:[],t0:0,shots:[],torch:false,grid:false,iv:0,armed:false};
+function camEl(){let c=$('#cam');if(c)return c;c=document.createElement('div');c.id='cam';c.className='camx';c.hidden=true;c.setAttribute('role','dialog');document.body.appendChild(c);
+  c.addEventListener('click',camClick);return c}
+function camUI(){const c=camEl(),rec=!!CAM.rec;const P=FP[CAM.filter]||{};
+  c.innerHTML=`<video id="camV" playsinline muted autoplay class="${CAM.facing==='user'?'mir':''}" style="filter:${fstr(P,0)}"></video>${P.tint?`<div class="tn2" style="background:${P.tint};opacity:${Math.min(1,P.ta*1.8)}"></div>`:''}${CAM.grid?'<div class="grd"></div>':''}<div class="cflash" id="camF"></div><div class="ccd" id="camCd"></div>
+  <div class="ctop"><button class="cbtn" data-c="close" aria-label="${esc(t('close'))}">${ic('x')}</button><div class="crec" id="camT">${rec?'<i></i>0:00':''}</div>
+   <button class="cbtn${CAM.timer?' on':''}" data-c="timer" aria-label="${esc(t('cam_timer'))}">${CAM.timer?CAM.timer+'s':ic('timer')}</button><button class="cbtn${CAM.grid?' on':''}" data-c="grid" aria-label="${esc(t('cam_grid'))}">${ic('grid3')}</button>${CAM.canTorch?`<button class="cbtn${CAM.torch?' on':''}" data-c="torch" aria-label="${esc(t('cam_torch'))}">${ic('bolt')}</button>`:''}<button class="cbtn" data-c="flip" aria-label="${esc(t('cam_flip'))}" ${rec?'disabled':''}>${ic('flip')}</button></div>
+  <div class="cbot"><div class="cfl">${Object.keys(FP).map(k=>`<button class="${CAM.filter===k?'on':''}" data-c="f" data-v="${k}">${esc(FN[k][lang==='fr'?0:1])}</button>`).join('')}</div>
+   <div class="cmode">${rec?'':`<button class="${CAM.mode==='photo'?'on':''}" data-c="mode" data-v="photo">${t('cam_photo')}</button><button class="${CAM.mode==='video'?'on':''}" data-c="mode" data-v="video">${t('cam_video')}</button>`}</div>
+   <div class="crow"><div class="cshots">${CAM.shots.length?`<img src="${CAM.shots[CAM.shots.length-1].thumb}" alt=""><b>${CAM.shots.length}</b>`:''}</div>
+    <button class="shut${CAM.mode==='video'?' v':''}${rec?' rec':''}" data-c="shoot" aria-label="${esc(CAM.mode==='video'?t('cam_video'):t('cam_photo'))}"><i></i></button>
+    <button class="cadd" data-c="add" ${CAM.shots.length&&!rec?'':'disabled'}>${t('cam_add')} (${CAM.shots.length})</button></div></div>`;
+  const v=$('#camV');if(CAM.stream){v.srcObject=CAM.stream;v.play().catch(()=>{})}}
+function camStop(){if(CAM.stream){CAM.stream.getTracks().forEach(tr=>tr.stop());CAM.stream=null}}
+async function camStart(){camStop();const vid={facingMode:{ideal:CAM.facing},width:{ideal:1920},height:{ideal:1080}};
+  try{CAM.stream=await navigator.mediaDevices.getUserMedia({video:vid,audio:CAM.mode==='video'})}catch(e){try{CAM.stream=await navigator.mediaDevices.getUserMedia({video:vid,audio:false})}catch(e2){camFail();return}}
+  const tr=CAM.stream.getVideoTracks()[0];let caps={};try{caps=tr.getCapabilities?tr.getCapabilities():{}}catch(e){}CAM.canTorch=!!caps.torch;CAM.torch=false;camUI()}
+function camFail(){const c=camEl();c.innerHTML=`<div class="cerr"><p>${t('cam_fail')}</p><button class="btn gold" data-c="natP">${ic('cam')} ${t('cam_native_p')}</button><button class="btn pri" data-c="natV">${ic('cam')} ${t('cam_native_v')}</button><button class="btn" data-c="close">${t('close')}</button></div>`}
+async function openCam(){if(playing)pause();const c=camEl();c.hidden=false;CAM.armed=false;if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){camFail();return}camUI();await camStart()}
+function closeCam(){if(CAM.rec)try{CAM.rec.onstop=null;CAM.rec.stop()}catch(e){}CAM.rec=null;clearInterval(CAM.iv);camStop();CAM.shots.forEach(s=>URL.revokeObjectURL(s.thumb));CAM.shots=[];const c=$('#cam');if(c){c.hidden=true;c.innerHTML=''}}
+const camWait=s=>new Promise(r=>{if(!s){r();return}const cd=$('#camCd');let n=s;const st=()=>{if(cd)cd.textContent=n;if(n--<=0){if(cd)cd.textContent='';r()}else setTimeout(st,1000)};st()});
+function camFrame(type){const v=$('#camV'),c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);return c}
+async function camShoot(){const v=$('#camV');if(!CAM.stream||!v||!v.videoWidth)return;
+  if(CAM.mode==='photo'){await camWait(CAM.timer);const c=camFrame();const f=$('#camF');if(f){f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
+    c.toBlob(b=>{if(!b)return;const file=new File([b],`Photo-${stamp()}.jpg`,{type:'image/jpeg'});CAM.shots.push({file,type:'image',filter:CAM.filter,thumb:URL.createObjectURL(b)});camUI()},'image/jpeg',.92);return}
+  if(CAM.rec){CAM.rec.stop();return}
+  await camWait(CAM.timer);const thumbC=camFrame();let mime='';for(const m of['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])if(window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m)){mime=m;break}
+  try{CAM.rec=new MediaRecorder(CAM.stream,mime?{mimeType:mime,videoBitsPerSecond:8e6}:{})}catch(e){toast(t('no_rec'));return}
+  CAM.chunks=[];CAM.rec.ondataavailable=e=>{if(e.data&&e.data.size)CAM.chunks.push(e.data)};
+  CAM.rec.onstop=()=>{clearInterval(CAM.iv);const type=CAM.rec.mimeType||mime||'video/webm',dur=(performance.now()-CAM.t0)/1000,b=new Blob(CAM.chunks,{type}),ext=type.includes('mp4')?'mp4':'webm';CAM.rec=null;
+    thumbC.toBlob(tb=>{CAM.shots.push({file:new File([b],`Video-${stamp()}.${ext}`,{type}),type:'video',dur,filter:CAM.filter,thumb:tb?URL.createObjectURL(tb):''});camUI()},'image/jpeg',.8)};
+  CAM.rec.start(500);CAM.t0=performance.now();camUI();CAM.iv=setInterval(()=>{const s=(performance.now()-CAM.t0)/1000,el=$('#camT');if(el)el.innerHTML=`<i></i>${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;if(s>=180&&CAM.rec)CAM.rec.stop()},250)}
+async function camAdd(){const shots=CAM.shots.slice();if(!shots.length)return;CAM.shots=[];closeCam();ensureAudio();
+  if(S.clips.some(c=>media[c.mid]&&media[c.mid].demo)){S.clips=S.clips.filter(c=>!(media[c.mid]&&media[c.mid].demo));S.texts=[];S.stickers=[];$('#demoNote').hidden=true}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}toast('…');
+  for(const s of shots){const mid=nid(),m=await mkMedia(mid,s.type,s.file,s.file.name,s.dur);
+    S.clips.push(s.type==='image'?{id:nid(),mid,type:'image',dur:S.photoDur,in:0,out:0,speed:1,vol:1,filter:s.filter,kb:true,fit:'cover'}:{id:nid(),mid,type:'video',dur:m.dur,in:0,out:m.dur,speed:1,vol:1,filter:s.filter,kb:false,fit:'cover'})}
+  commit();renderAll();seekTo(T);toast(`${shots.length} ${t('cam_added')} · ${t('cam_hint')}`)}
+function camClick(e){const b=e.target.closest('[data-c]');if(!b)return;const k=b.dataset.c;
+  if(k==='close'){if(CAM.shots.length&&!CAM.armed){CAM.armed=true;toast(`${t('cam_quit')} (${CAM.shots.length})`);setTimeout(()=>CAM.armed=false,3000);return}closeCam();return}
+  if(k==='flip'){CAM.facing=CAM.facing==='user'?'environment':'user';camStart();return}
+  if(k==='mode'){if(CAM.mode!==b.dataset.v){CAM.mode=b.dataset.v;camStart()}return}
+  if(k==='f'){CAM.filter=b.dataset.v;const v=$('#camV');camUI();if(v&&$('#camV'))$('#camV').srcObject=CAM.stream;return}
+  if(k==='timer'){CAM.timer=CAM.timer===0?3:CAM.timer===3?10:0;camUI();return}
+  if(k==='grid'){CAM.grid=!CAM.grid;camUI();return}
+  if(k==='torch'){CAM.torch=!CAM.torch;try{CAM.stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:CAM.torch}]})}catch(er){}camUI();return}
+  if(k==='shoot'){camShoot();return}if(k==='add'){camAdd();return}
+  if(k==='natP'){closeCam();$('#fCapP').click();return}if(k==='natV'){closeCam();$('#fCapV').click();return}}
+document.addEventListener('visibilitychange',()=>{const c=$('#cam');if(!c||c.hidden)return;if(document.visibilityState==='hidden'){if(CAM.rec)CAM.rec.stop();camStop()}else if(!CAM.stream)camStart()});
+$('#fCapP').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});$('#fCapV').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
+
 /* ---------- opening melody (original, synthesized) ---------- */
 // [time s, voice, midi, decay s, gain]
 const SCORE=[[0,'pad',53,3.4,.05],[0,'pad',60,3.4,.04],[0,'pad',64,3.4,.035],[0,'pad',69,3.4,.03],
@@ -1028,7 +1108,7 @@ function openMini(k){if(k==='claude'){openTuto();return}const m=MT[k];if(!m)retu
   const it=LOG.flatMap(e=>e.it).find(x=>x[0]===k);const title=it?(fr?it[1]:it[2]).split(/[:：]/)[0]:t('tu_see');
   openCarousel(title,m.s.map(s=>({ill:s[0](),h:fr?s[1]:s[3],p:fr?s[2]:s[4]})),m.go)}
 function tuFinish(){const g=tuGoTo;mhide();if(g==='claudeAsk'){const a=$('#askA');if(a)a.scrollIntoView({behavior:'smooth',block:'center'});return}
-  if(g==='batch'){openBatch();return}if(g==='projs'){openProjects();return}if(g){tab=g;renderTabs();renderPanel();$('#pn').scrollIntoView({behavior:'smooth',block:'start'})}}
+  if(g==='batch'){openBatch();return}if(g==='cam'){openCam();return}if(g==='projs'){openProjects();return}if(g){tab=g;renderTabs();renderPanel();$('#pn').scrollIntoView({behavior:'smooth',block:'start'})}}
 
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 function genLocal(){const x=(S.topic||'').trim()||(lang==='fr'?'cette astuce':'this trick');const H=HK[lang][S.tone]||HK[lang].fun;
