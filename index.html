@@ -81,6 +81,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .splash.skip .emb *{animation:none;stroke-dashoffset:0;transform:none}
 .splash.skip .sp-name span{animation:shine 3.2s linear infinite;opacity:1;transform:none;filter:none}
 .splash.skip .sp-line{animation:none;width:min(260px,64vw)}
+.spsnd{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid rgba(201,157,85,.65);background:rgba(255,255,255,.75);display:grid;place-items:center;color:#a97f39;cursor:pointer;opacity:0;animation:rise .6s .5s forwards}
+.spsnd.wait::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #d9b46a;animation:pu 1.6s infinite}
+.splash.skip .spsnd{animation:none;opacity:1;transform:none}
 .hemb{width:34px;height:34px;flex:none;filter:drop-shadow(0 3px 6px rgba(169,127,57,.35))}
 .brand{display:flex;align-items:center;gap:8px}
 .splash p{margin:0;color:#7a6383}
@@ -101,6 +104,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <path d="M56 66 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="url(#gGold)"/></symbol></defs></svg>
 <div id="splash" class="splash" role="dialog" aria-label="AraWork">
   <div class="halo"></div>
+  <button class="spsnd" id="spSnd" aria-label="Son / Sound"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
   <div class="sp-in">
     <div class="sp-head" id="spHead">
       <svg class="emb" viewBox="0 0 200 200" aria-hidden="true"><circle class="r1" cx="100" cy="100" r="88" fill="none" stroke="url(#gGold)" stroke-width="6"/>
@@ -123,8 +127,8 @@ button,input,select,textarea{font:inherit;color:inherit}
     </div>
   </div>
 </div>
-<script>{const sp=document.getElementById('splash'),r=document.getElementById('spRest');document.getElementById('spHead').style.setProperty('--dy',((r.offsetHeight+16)/2)+'px');
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)sp.classList.add('skip','ready');else{setTimeout(()=>sp.classList.add('ready'),2700);sp.addEventListener('pointerdown',e=>{if(!sp.classList.contains('ready')){sp.classList.add('skip','ready');e.preventDefault()}},true)}}</script>
+<script>window.__awT0=performance.now();{const sp=document.getElementById('splash'),r=document.getElementById('spRest');document.getElementById('spHead').style.setProperty('--dy',((r.offsetHeight+16)/2)+'px');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)sp.classList.add('skip','ready');else{setTimeout(()=>sp.classList.add('ready'),2700);sp.addEventListener('pointerdown',e=>{if(e.target.closest('#spSnd'))return;if(window.__awTap&&window.__awTap())return;if(!sp.classList.contains('ready')){sp.classList.add('skip','ready');e.preventDefault()}},true)}}</script>
 
 <style>
 header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px max(3vw,12px);background:color-mix(in srgb,var(--bg1) 78%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -337,7 +341,7 @@ my_t:"Mes modèles",my_hint:"Enregistre le style du projet ouvert (textes, coule
 batch:"Création en série",b_pick:"Choisir photos & vidéos",b_sel:"médias sélectionnés",b_per:"Plans par vidéo",b_vids:"vidéos",b_style:"Style",b_none:"Aucun",b_hooks:"Accroches",b_auto:"Automatiques",b_list:"Ma liste",b_list_ph:"Une accroche par ligne",b_name:"Nom de la série",b_order:"Ordre",b_inorder:"Dans l’ordre",b_shuffle:"Mélangé",b_go:"Créer",b_making:"Création en cours…",b_done:"vidéos créées",b_need:"Choisis d’abord tes médias.",b_hint:"Chaque vidéo devient un projet normal que tu peux retoucher.",serie:"Série",
 ask_batch:"Copier la demande pour toute la série",ask_bok:"Série mise à jour",
 q_sel:"Exporter la sélection",q_all:"Tout sélectionner",q_series:"Sélectionner la série",q_ready:"Vidéos prêtes",q_done:"vidéos exportées",ready:"Vidéo prête",q_shareall:"Tout partager",q_hint:"Garde l’écran allumé : les vidéos s’exportent l’une après l’autre.",q_none:"Coche au moins un projet.",q_of:"sur",
-info:"Informations",rights:"Tous droits réservés. Copie et modification interdites sans autorisation.",version:"Version",upd:"Mise à jour du",log:"Journal des mises à jour",log_new:"Nouveau",log_all:"Voir tout le journal",see_projects:"Voir mes projets",b_export:"Exporter toute la série",b_claude:"Demander à Claude pour la série",tu_see:"Voir le tuto",tu_try:"Essayer",whatsnew:"Nouveautés",restored:"Projet retrouvé ✓",sv_ok:"Sauvegardé ✓",sv_err:"Sauvegarde impossible",sv_full:"Mémoire du téléphone pleine : sauvegarde impossible.",np:"Nouveau projet",np_done:"Nouveau projet créé",sv_hint:"Tes projets sont sauvegardés automatiquement sur ce téléphone : tu peux fermer l’appli et reprendre plus tard.",proj:"Projet",projs:"Mes projets",p_open:"Ouvrir",p_cur:"En cours",p_copy:"(copie)",p_del_c:"Encore pour supprimer",p_none:"Aucun projet enregistré pour l’instant : importe des photos ou vidéos pour créer ton premier projet.",p_opened:"Projet ouvert",p_clips:"plans",p_clip1:"plan",p_deleted:"Projet supprimé",p_name:"Nom du projet",
+info:"Informations",snd:"Mélodie d’ouverture",snd_on:"Activée",snd_off:"Désactivée",snd_play:"Écouter",rights:"Tous droits réservés. Copie et modification interdites sans autorisation.",version:"Version",upd:"Mise à jour du",log:"Journal des mises à jour",log_new:"Nouveau",log_all:"Voir tout le journal",see_projects:"Voir mes projets",b_export:"Exporter toute la série",b_claude:"Demander à Claude pour la série",tu_see:"Voir le tuto",tu_try:"Essayer",whatsnew:"Nouveautés",restored:"Projet retrouvé ✓",sv_ok:"Sauvegardé ✓",sv_err:"Sauvegarde impossible",sv_full:"Mémoire du téléphone pleine : sauvegarde impossible.",np:"Nouveau projet",np_done:"Nouveau projet créé",sv_hint:"Tes projets sont sauvegardés automatiquement sur ce téléphone : tu peux fermer l’appli et reprendre plus tard.",proj:"Projet",projs:"Mes projets",p_open:"Ouvrir",p_cur:"En cours",p_copy:"(copie)",p_del_c:"Encore pour supprimer",p_none:"Aucun projet enregistré pour l’instant : importe des photos ou vidéos pour créer ton premier projet.",p_opened:"Projet ouvert",p_clips:"plans",p_clip1:"plan",p_deleted:"Projet supprimé",p_name:"Nom du projet",
 tu_open:"Voir le tutoriel",tu_t:"Tutoriel : AraWork + Claude",tu_prev:"Précédent",tu_next:"Suivant",tu_go:"C’est parti !",tu_step:"Étape",
 tu1:"Crée ton compte Claude gratuit",tu1p:"Une seule fois : télécharge l’appli Claude (Play Store ou App Store) ou va sur claude.ai, puis inscris-toi gratuitement avec ton e-mail ou ton compte Google.",
 tu2:"Décris ta vidéo",tu2p:"Dans AraWork, onglet Viral : choisis ta plateforme, écris le sujet de ta vidéo, puis ta niche et ton ton.",
@@ -385,7 +389,7 @@ my_t:"My templates",my_hint:"Save the open project’s style (texts, colors, fil
 batch:"Batch creation",b_pick:"Choose photos & videos",b_sel:"media selected",b_per:"Shots per video",b_vids:"videos",b_style:"Style",b_none:"None",b_hooks:"Hooks",b_auto:"Automatic",b_list:"My list",b_list_ph:"One hook per line",b_name:"Series name",b_order:"Order",b_inorder:"In order",b_shuffle:"Shuffled",b_go:"Create",b_making:"Creating…",b_done:"videos created",b_need:"Choose your media first.",b_hint:"Each video becomes a normal project you can edit.",serie:"Series",
 ask_batch:"Copy the request for the whole series",ask_bok:"Series updated",
 q_sel:"Export selection",q_all:"Select all",q_series:"Select the series",q_ready:"Ready videos",q_done:"videos exported",ready:"Video ready",q_shareall:"Share all",q_hint:"Keep the screen on: videos export one after another.",q_none:"Tick at least one project.",q_of:"of",
-info:"About",rights:"All rights reserved. Copying and modifying are forbidden without permission.",version:"Version",upd:"Update of",log:"Update log",log_new:"New",log_all:"See the full log",see_projects:"See my projects",b_export:"Export the whole series",b_claude:"Ask Claude for the series",tu_see:"See tutorial",tu_try:"Try it",whatsnew:"What’s new",restored:"Project restored ✓",sv_ok:"Saved ✓",sv_err:"Can’t save",sv_full:"Phone storage is full: can’t save.",np:"New project",np_done:"New project created",sv_hint:"Your projects are saved automatically on this phone: you can close the app and pick up later.",proj:"Project",projs:"My projects",p_open:"Open",p_cur:"Current",p_copy:"(copy)",p_del_c:"Again to delete",p_none:"No saved project yet: import photos or videos to create your first project.",p_opened:"Project opened",p_clips:"shots",p_clip1:"shot",p_deleted:"Project deleted",p_name:"Project name",
+info:"About",snd:"Opening melody",snd_on:"On",snd_off:"Off",snd_play:"Listen",rights:"All rights reserved. Copying and modifying are forbidden without permission.",version:"Version",upd:"Update of",log:"Update log",log_new:"New",log_all:"See the full log",see_projects:"See my projects",b_export:"Export the whole series",b_claude:"Ask Claude for the series",tu_see:"See tutorial",tu_try:"Try it",whatsnew:"What’s new",restored:"Project restored ✓",sv_ok:"Saved ✓",sv_err:"Can’t save",sv_full:"Phone storage is full: can’t save.",np:"New project",np_done:"New project created",sv_hint:"Your projects are saved automatically on this phone: you can close the app and pick up later.",proj:"Project",projs:"My projects",p_open:"Open",p_cur:"Current",p_copy:"(copy)",p_del_c:"Again to delete",p_none:"No saved project yet: import photos or videos to create your first project.",p_opened:"Project opened",p_clips:"shots",p_clip1:"shot",p_deleted:"Project deleted",p_name:"Project name",
 tu_open:"Watch the tutorial",tu_t:"Tutorial: AraWork + Claude",tu_prev:"Previous",tu_next:"Next",tu_go:"Let’s go!",tu_step:"Step",
 tu1:"Create your free Claude account",tu1p:"Only once: download the Claude app (Play Store or App Store) or go to claude.ai, then sign up for free with your email or Google account.",
 tu2:"Describe your video",tu2p:"In AraWork, Viral tab: pick your platform, write your video topic, then your niche and tone.",
@@ -406,7 +410,7 @@ left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',down:'<path 
 media:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/>',text:'<path d="M4 7V5h16v2M12 5v14M9 19h6"/>',st:'<path d="M20 12a8 8 0 1 1-8-8h8z"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/><path d="M9 10h.01M15 10h.01"/>',
 filter:'<circle cx="9" cy="9" r="6"/><circle cx="15" cy="15" r="6"/>',trans:'<rect x="2" y="6" width="9" height="12" rx="1.5"/><rect x="13" y="6" width="9" height="12" rx="1.5"/>',music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
 tpl:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
-folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',viral:'<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',style:'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'};
+snd:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>',mute:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 5 6M22 9l-5 6"/>',folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',viral:'<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',style:'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'};
 const ic=n=>`<svg viewBox="0 0 24 24" class="ic" aria-hidden="true">${IC[n]}</svg>`;
 
 /* ---------- data ---------- */
@@ -437,8 +441,9 @@ const TPL=[
 const SKINS={rose:['#f29ac6','#a98bea'],lavande:['#c6a3f4','#9ec3f3'],givre:['#93bdf3','#f2a5cd'],champagne:['#e8be72','#ef9fc5'],nacre:['#e3e0ea','#a9bfe6'],nuit:['#2a1d38','#ff9fcf']};
 
 /* ---------- version & update log ---------- */
-const APP={v:'2.1.0',d:'2026-12-09',n:{fr:'Aurore',en:'Dawn'}};
+const APP={v:'2.2.0',d:'2026-12-09',n:{fr:'Mélodie',en:'Melody'}};
 const LOG=[
+{v:'2.2.0',n:{fr:'Mélodie',en:'Melody'},d:'2026-12-09',it:[['','Mélodie d’ouverture originale : harpe, clochettes et nappe douce, synchronisées avec l’animation du logo. Touche l’écran ou le bouton son pour l’entendre ; à régler dans Style.','Original opening melody: harp, bells and soft pad, synced with the logo animation. Tap the screen or the sound button to hear it; adjust it in Style.']]},
 {v:'2.1.0',n:{fr:'Aurore',en:'Dawn'},d:'2026-12-09',it:[['','Nouvelle ouverture animée : le logo se dessine, le nom apparaît en lettres d’or, puis l’écran se révèle en fondu dégradé.','New animated opening: the logo draws itself, the name appears in gold letters, then the screen reveals with a gradient fade.'],['','Nouveau logo AraWork, aussi sur l’icône de l’appli et dans l’en-tête.','New AraWork logo, also on the app icon and in the header.']]},
 {v:'2.0.1',n:{fr:'Sceau',en:'Seal'},d:'2026-12-09',it:[['info','Protection : AraWork est la propriété de K-Simba, tous droits réservés (mention dans Style → Informations).','Protection: AraWork is the property of K-Simba, all rights reserved (notice in Style → About).']]},
 {v:'2.0.0',n:{fr:'Studio Série',en:'Series Studio'},d:'2026-12-09',it:[
@@ -811,7 +816,7 @@ function pViral(){const {sc,items}=viral(),R=50,C=2*Math.PI*R,g=S.gen;
    ${g.tips&&g.tips.length?`<h4>${t('ai_tips')}</h4><ul class="ck">${g.tips.map(x=>`<li class="ok"><i></i><span>${esc(x)}</span></li>`).join('')}</ul>`:''}</div>`}
   h+=`<div class="box"><h4>${t('times')}</h4><p class="hint">${t('times_txt')}</p><h4>${t('tips')}</h4><ul class="ck">${[1,2,3,4,5].map(i=>`<li class="ok"><i></i><span>${t('tip'+i)}</span></li>`).join('')}</ul></div>`;return h}
 function pStyle(){const cur=document.body.dataset.skin||'rose';return `<h4>${t('skin')}</h4><div class="grid">${Object.keys(SKINS).map(k=>`<button class="sk${cur===k?' on':''}" data-act="skin" data-v="${k}"><i style="background:linear-gradient(135deg,${SKINS[k][0]},${SKINS[k][1]})"></i>${t(k)}</button>`).join('')}</div>
-  <h4>${t('lang')}</h4><div class="chips">${chip('lang','fr','Français',lang==='fr')}${chip('lang','en','English',lang==='en')}</div><div class="box"><h4>${t('info')}</h4><p style="margin:0"><b style="font-family:Marcellus,serif;font-size:20px">AraWork</b><br>${t('version')} <b>${APP.v}</b> · « ${APP.n[lang]} »<br><span class="hint">${t('upd')} ${fmtD(APP.d)}</span><br><span class="hint">© 2026 K-Simba · ${t('rights')}</span></p>
+  <h4>${t('lang')}</h4><div class="chips">${chip('lang','fr','Français',lang==='fr')}${chip('lang','en','English',lang==='en')}</div><div class="box"><h4>${t('snd')}</h4><div class="chips">${chip('snd','1',t('snd_on'),sndOn())}${chip('snd','0',t('snd_off'),!sndOn())}<button class="chip" data-act="sndPlay">${ic('snd')} ${t('snd_play')}</button></div></div><div class="box"><h4>${t('info')}</h4><p style="margin:0"><b style="font-family:Marcellus,serif;font-size:20px">AraWork</b><br>${t('version')} <b>${APP.v}</b> · « ${APP.n[lang]} »<br><span class="hint">${t('upd')} ${fmtD(APP.d)}</span><br><span class="hint">© 2026 K-Simba · ${t('rights')}</span></p>
   <div class="row"><button class="btn pri" data-act="log">${ic('spark')} ${t('log')}</button><button class="btn" data-act="mini" data-v="info">${t('tu_see')}</button></div></div><p class="sl">Une création de K-Simba</p>`}
 function renderPanel(){const f={media:pMedia,text:pText,st:pSt,filter:pFilter,trans:pTrans,music:pMusic,tpl:pTpl,viral:pViral,style:pStyle}[tab];$('#pn').innerHTML=f()}
 function renderAll(){renderTL();renderPanel();draw();updTime();$('#demoNote').hidden=!S.clips.some(c=>media[c.mid]&&media[c.mid].demo)}
@@ -852,6 +857,7 @@ const ACT={
  useHook:v=>{const g=S.gen;if(!g)return;S.texts=S.texts.filter(o=>!o.hook);const o=mkText({txt:g.hooks[+v],style:'box',font:'Montserrat',size:48,color:'#2b1b33',bg:'#ffffff',y:.22,start:0,end:Math.min(3,Math.max(1,total())),anim:'pop',hook:1});S.texts.unshift(o);commit();seekTo(.4);renderPanel();renderTL();toast('✓')},
  copy:v=>{const g=S.gen;if(!g)return;const s=v==='cap'?g.caption:v==='tags'?g.tags.join(' '):g.caption+'\n\n'+g.tags.join(' ');
    (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast(t('copied'))).catch(()=>{const ta=$('#capTx');if(ta){ta.value=s;ta.removeAttribute('readonly');ta.focus();ta.select()}toast(t('copy_fail'))})},
+ snd:v=>{store.set('aw.snd',v);if(v==='0')stopJingle();updSnd();renderPanel()},sndPlay:()=>playJingle(0),
  tuto:()=>openTuto(),log:()=>openLog(false),mini:v=>openMini(v),batch:()=>openBatch(),
  mySave:()=>{const n=(($('#myName')||{}).value||'').trim()||`${t('my_t')} ${myT().length+1}`;const a=myT();a.unshift(captureStyle(n));setMyT(a);toast(t('my_saved'));renderPanel()},
  myApply:v=>applyMy(v),
@@ -974,6 +980,37 @@ async function openReady(ids){const items=[];for(const id of ids){try{const e=aw
 const safeName=s=>String(s||'AraWork').replace(/[^\p{L}\p{N} _.-]/gu,'').trim()||'AraWork';
 function exportFile(e){return new File([e.blob],`${safeName(e.name)}.${e.ext}`,{type:e.blob.type||('video/'+e.ext)})}
 async function exportRec(id){try{return await rq('exports','readonly',s=>s.get(id))}catch(e){return null}}
+
+/* ---------- opening melody (original, synthesized) ---------- */
+// [time s, voice, midi, decay s, gain]
+const SCORE=[[0,'pad',53,3.4,.05],[0,'pad',60,3.4,.04],[0,'pad',64,3.4,.035],[0,'pad',69,3.4,.03],
+ ...[65,69,72,76,79,81,84,88].map((m,i)=>[.2+i*.11,'harp',m,1.6,.11]),
+ ...[88,91,93,96,93,91,96].map((m,i)=>[1.15+i*.075,'bell',m,1.1,.05]),
+ ...[96,98,100,103,105,108,110].map((m,i)=>[2.22+i*.03,'chime',m,.5,.025]),
+ ...[53,57,64,67,72,76].map((m,i)=>[2.45+i*.055,'harp',m,2.8,.1]),[2.45,'pad',53,3,.05],[2.45,'pad',65,3,.035],[2.8,'bell',84,2,.06],[3.1,'bell',91,1.8,.035]];
+let JAC=null,JBUS=null,jPlayed=false,spClosed=false;
+const sndOn=()=>store.get('aw.snd')!=='0';
+function jctx(){if(!JAC){try{JAC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){JAC=null}}return JAC}
+function voice(c,bus,t,ev){const m=ev[2],d=ev[3],pk=ev[4],f=440*Math.pow(2,(m-69)/12),g=c.createGain();g.connect(bus);const a=ev[1]==='pad'?.9:.006;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);
+  const osc=(type,fr,lv)=>{const o=c.createOscillator(),og=c.createGain();o.type=type;o.frequency.value=fr;og.gain.value=lv;o.connect(og);og.connect(g);o.start(t);o.stop(t+a+d+.1)};
+  if(ev[1]==='pad'){osc('sine',f,1);osc('triangle',f*1.004,.5);osc('sine',f*.996,.6)}
+  else if(ev[1]==='harp'){osc('sine',f,1);osc('sine',f*2,.28);osc('triangle',f,.15)}
+  else if(ev[1]==='bell'){osc('sine',f,1);osc('sine',f*2.76,.3);osc('sine',f*5.4,.08)}
+  else osc('sine',f,1)}
+function playJingle(from){const c=jctx();if(!c)return false;try{if(c.state==='suspended')c.resume().catch(()=>{})}catch(e){}jPlayed=true;
+  const now=c.currentTime+.04,out=c.createGain();out.gain.value=.9;out.connect(c.destination);
+  const len=Math.floor(c.sampleRate*2.4),ir=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+  const rv=c.createConvolver();rv.buffer=ir;const wet=c.createGain();wet.gain.value=.45;rv.connect(wet);wet.connect(out);const bus=c.createGain();bus.connect(out);bus.connect(rv);
+  if(JBUS)try{JBUS.gain.setTargetAtTime(0,c.currentTime,.05)}catch(e){}JBUS=out;
+  for(const ev of SCORE){const tt=ev[0]-from;if(tt<-.03&&ev[1]!=='pad')continue;if(tt<-.03&&ev[0]<2.4&&from>=2.4)continue;voice(c,bus,now+Math.max(0,tt),ev)}updSnd();return true}
+function stopJingle(){if(JBUS&&JAC)try{JBUS.gain.setTargetAtTime(0,JAC.currentTime,.12)}catch(e){}}
+const introAt=()=>Math.min(2.45,(performance.now()-(window.__awT0||0))/1000);
+function updSnd(){const b=$('#spSnd');if(!b)return;b.innerHTML=ic(sndOn()?'snd':'mute');b.classList.toggle('wait',sndOn()&&!jPlayed)}
+window.__awTap=()=>{if(!sndOn()||jPlayed||spClosed)return false;playJingle(introAt());return true};
+$('#spSnd').addEventListener('click',e=>{e.stopPropagation();if(sndOn()&&jPlayed){store.set('aw.snd','0');stopJingle()}else{store.set('aw.snd','1');playJingle(introAt())}updSnd()});
+updSnd();
+if(sndOn()){const c=jctx();if(c){if(c.state==='running')playJingle(introAt());else{try{c.resume().then(()=>{if(c.state==='running'&&!jPlayed&&!spClosed)playJingle(introAt())}).catch(()=>{})}catch(e){}}}}
 
 /* ---------- update log & mini tutorials ---------- */
 const fmtD=d=>new Date(d+'T12:00:00').toLocaleDateString(lang==='fr'?'fr-FR':'en-GB',{day:'numeric',month:'long',year:'numeric'});
@@ -1118,7 +1155,7 @@ document.body.dataset.skin=store.get('aw.skin')||(dark?'nuit':'rose');
 function spVer(){const e=LOG[0],fr=lang==='fr';$('#spV').innerHTML=`<b>AraWork ${APP.v} · « ${e.n[lang]} »</b><br><small>${t('whatsnew')} :</small><ul>${e.it.slice(0,4).map(x=>`<li>${esc((fr?x[1]:x[2]).split(/[:：]/)[0])}</li>`).join('')}</ul><button data-splog="1">${t('log')}</button>`;const r0=$('#spRest'),sp0=$('#splash');if(r0&&sp0&&!sp0.classList.contains('ready'))$('#spHead').style.setProperty('--dy',((r0.offsetHeight+16)/2)+'px')}
 spVer();
 const closeSplash=()=>{$('#splash').classList.add('out');ensureAudio();setTimeout(()=>$('#splash').hidden=true,500)};
-$$('#splash [data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===lang);b.onclick=()=>{setLang(b.dataset.lang);closeSplash();if(store.get('aw.seenV')!==APP.v){store.set('aw.seenV',APP.v);setTimeout(()=>openLog(true),550)}}});
+$$('#splash [data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===lang);b.onclick=()=>{if(sndOn()&&!jPlayed)playJingle(2.45);spClosed=true;setLang(b.dataset.lang);closeSplash();if(store.get('aw.seenV')!==APP.v){store.set('aw.seenV',APP.v);setTimeout(()=>openLog(true),550)}}});
 $('#spV').addEventListener('click',e=>{if(e.target.closest('[data-splog]')){closeSplash();store.set('aw.seenV',APP.v);setTimeout(()=>openLog(false),300)}});
 resize();setLang(lang);updPlay();
 (async()=>{DB=await idb();let ok=false;if(DB){await migrate();if(curId)ok=await loadProj(curId);if(!ok){const ps=await allProj();if(ps[0])ok=await loadProj(ps[0].id)}}

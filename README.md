@@ -29,6 +29,7 @@ AraWork s'ouvre alors en plein écran, avec son icône, et fonctionne même hors
 
 | Version | Nom | Nouveautés |
 |---|---|---|
+| 2.2.0 | Mélodie | Mélodie d'ouverture originale |
 | 2.1.0 | Aurore | Nouvelle ouverture animée et nouveau logo |
 | 2.0.1 | Sceau | Protection : tous droits réservés |
 | 2.0.0 | Studio Série | Mes modèles · Création en série · Claude en une fois · File d'export · Journal + infos version · Tutos rapides |
