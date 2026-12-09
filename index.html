@@ -255,7 +255,8 @@ no_dl:"L’enregistrement de fichiers n’est pas disponible dans cette vue : tu
 rate:"Trop de demandes, réessaie dans un instant.",ai_err:"Claude n’a pas pu répondre. Réessaie.",need_clips:"Ajoute au moins un clip.",
 tpl_glow:"Glow Up",tpl_dreamy:"Rêveuse",tpl_ba:"Avant / Après",tpl_hook:"Accroche 3 s",tpl_vlog:"Vlog doux",tpl_luxe:"Luxe doré",tpl_snap:"Story Snap",tpl_fast:"Rythme rapide",tpl_neon:"Néon rose",
 d_glow:"Flash + texte doré",d_dreamy:"Lavande, flou, chrome",d_ba:"Rideau, 2 étiquettes",d_hook:"Zoom, bulle, 1,5 s",d_vlog:"Pastel, fondu",d_luxe:"Or, vignette",d_snap:"Givre, glissement",d_fast:"1 s par photo, glitch",d_neon:"Ciné, tourbillon",
-before:"AVANT",after:"APRÈS"},
+before:"AVANT",after:"APRÈS",
+ask_t:"Demander à Claude (gratuit)",ask_1:"1. Copie la demande, colle-la dans l’appli Claude avec ton propre compte (gratuit).",ask_copy:"Copier la demande",ask_open:"Ouvrir Claude",ask_2:"2. Copie toute la réponse de Claude et colle-la ici :",ask_ph:"Colle la réponse de Claude ici…",ask_import:"Importer la réponse",ask_ok:"Réponse importée !",ask_bad:"Je n’ai pas trouvé d’accroches ni de hashtags dans ce texte. Copie bien toute la réponse de Claude.",ask_manual:"Sélectionne la demande ci-dessous et copie-la."},
 en:{
 demo:"Demo example — import your photos and videos to get started.",export:"Export",loop:"Loop",safe:"UI zones",timeline:"Timeline",
 t_media:"Media",t_text:"Text",t_st:"Stickers",t_filter:"Filters",t_trans:"Transitions",t_music:"Music",t_tpl:"Templates",t_viral:"Viral",t_style:"Style",
@@ -288,7 +289,8 @@ no_dl:"Saving files isn’t available in this view: you can play the video above
 rate:"Too many requests, try again shortly.",ai_err:"Claude couldn’t answer. Try again.",need_clips:"Add at least one clip.",
 tpl_glow:"Glow Up",tpl_dreamy:"Dreamy",tpl_ba:"Before / After",tpl_hook:"3 s hook",tpl_vlog:"Soft vlog",tpl_luxe:"Golden luxe",tpl_snap:"Snap story",tpl_fast:"Fast pace",tpl_neon:"Pink neon",
 d_glow:"Flash + gold text",d_dreamy:"Lavender, blur, chrome",d_ba:"Wipe, 2 labels",d_hook:"Zoom, bubble, 1.5 s",d_vlog:"Pastel, fade",d_luxe:"Gold, vignette",d_snap:"Frost, slide",d_fast:"1 s per photo, glitch",d_neon:"Cine, swirl",
-before:"BEFORE",after:"AFTER"}};
+before:"BEFORE",after:"AFTER",
+ask_t:"Ask Claude (free)",ask_1:"1. Copy the request and paste it into the Claude app with your own (free) account.",ask_copy:"Copy the request",ask_open:"Open Claude",ask_2:"2. Copy Claude’s whole answer and paste it here:",ask_ph:"Paste Claude’s answer here…",ask_import:"Import answer",ask_ok:"Answer imported!",ask_bad:"I couldn’t find hooks or hashtags in that text. Make sure you copy Claude’s whole answer.",ask_manual:"Select the request below and copy it."}};
 let lang=store.get('aw.lang')||'fr';
 const t=k=>(L[lang]&&L[lang][k])||L.fr[k]||k;
 
@@ -581,7 +583,12 @@ function pViral(){const {sc,items}=viral(),R=50,C=2*Math.PI*R,g=S.gen;
   <div class="box"><label><h4>${t('topic')}</h4><input class="in" data-k="s.topic" value="${esc(S.topic)}" placeholder="${esc(t('topic_ph'))}"></label>
    <div class="row"><label style="flex:1"><h4>${t('niche')}</h4><select class="in" data-k="s.niche">${Object.keys(NT).map(k=>`<option value="${k}"${S.niche===k?' selected':''}>${t(k)}</option>`).join('')}</select></label>
    <label style="flex:1"><h4>${t('tone')}</h4><select class="in" data-k="s.tone">${['fun','insp','edu','myst','glam'].map(k=>`<option value="${k}"${S.tone===k?' selected':''}>${t(k)}</option>`).join('')}</select></label></div>
-   <div class="row"><button class="btn pri" data-act="gen">${ic('spark')} ${t('gen')}</button>${SAMPLE?`<button class="btn gold" data-act="ai" ${aiBusy?'disabled':''}>${aiBusy?t('ai_busy'):t('ai')}</button>`:''}</div></div>`;
+   <div class="row"><button class="btn pri" data-act="gen">${ic('spark')} ${t('gen')}</button>${SAMPLE?`<button class="btn gold" data-act="ai" ${aiBusy?'disabled':''}>${aiBusy?t('ai_busy'):t('ai')}</button>`:''}</div></div>
+  <div class="box"><h4>${t('ask_t')}</h4><p class="hint">${t('ask_1')}</p>
+   <div class="row"><button class="btn gold" data-act="askCopy">${ic('copy')} ${t('ask_copy')}</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">${t('ask_open')}</a></div>
+   <textarea id="askP" readonly hidden></textarea>
+   <p class="hint">${t('ask_2')}</p><textarea id="askA" placeholder="${esc(t('ask_ph'))}"></textarea>
+   <button class="btn pri" data-act="askImport">${t('ask_import')}</button></div>`;
   if(g){h+=`<div class="box"><h4>${t('hooks')}</h4>${g.hooks.map((x,i)=>`<button class="hk" data-act="useHook" data-v="${i}">${esc(x)}</button>`).join('')}
    <h4>${t('caption')}</h4><textarea id="capTx" readonly>${esc(g.caption)}</textarea>
    <h4>${t('tags')}</h4><div class="tags">${g.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
@@ -629,6 +636,8 @@ const ACT={
  useHook:v=>{const g=S.gen;if(!g)return;S.texts=S.texts.filter(o=>!o.hook);const o=mkText({txt:g.hooks[+v],style:'box',font:'Montserrat',size:48,color:'#2b1b33',bg:'#ffffff',y:.22,start:0,end:Math.min(3,Math.max(1,total())),anim:'pop',hook:1});S.texts.unshift(o);commit();seekTo(.4);renderPanel();renderTL();toast('✓')},
  copy:v=>{const g=S.gen;if(!g)return;const s=v==='cap'?g.caption:v==='tags'?g.tags.join(' '):g.caption+'\n\n'+g.tags.join(' ');
    (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast(t('copied'))).catch(()=>{const ta=$('#capTx');if(ta){ta.value=s;ta.removeAttribute('readonly');ta.focus();ta.select()}toast(t('copy_fail'))})},
+ askCopy:()=>{const s=buildPrompt(),ta=$('#askP');(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast(t('copied'))).catch(()=>{if(ta){ta.hidden=false;ta.value=s;ta.focus();ta.select()}toast(t('ask_manual'))})},
+ askImport:()=>{const v=($('#askA')||{}).value;if(parseAnswer(v)){toast(t('ask_ok'));renderPanel();draw()}else toast(t('ask_bad'))},
  skin:v=>{document.body.dataset.skin=v;store.set('aw.skin',v);renderPanel()},
  lang:v=>setLang(v)};
 pn.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=ACT[b.dataset.act];if(f)f(b.dataset.v,b)});
@@ -647,11 +656,32 @@ function genLocal(){const x=(S.topic||'').trim()||(lang==='fr'?'cette astuce':'t
   const words=(S.topic||'').split(/\s+/).map(norm).filter(w=>w.length>3).slice(0,3).map(w=>'#'+w);const full=norm(S.topic||'');
   const pfT=lang==='fr'?PF[S.platform].tags:PF[S.platform].tagsEn;const tags=[...new Set([...(full&&full.length<25?['#'+full]:[]),...words,...NT[S.niche],...pfT])].slice(0,12);
   S.gen={hooks,caption:`${hooks[0]}\n\n${CTA[lang][S.tone]}`,tags,tips:[]};commit();renderPanel();draw()}
-async function genAI(){if(!SAMPLE||aiBusy)return;aiBusy=true;renderPanel();const tot=total();
-  const prompt=`You are a short-form video growth expert. Write in ${lang==='fr'?'French':'English'}. Platform: ${PF[S.platform].n}. Video topic: ${S.topic||'(not given — infer something generic for the niche)'}. Niche: ${t(S.niche)}. Tone: ${t(S.tone)}. The edit is ${tot.toFixed(1)} s long with ${S.clips.length} clips; on-screen texts: ${JSON.stringify(S.texts.map(o=>o.txt).slice(0,6))}; music: ${S.music?'yes':'no'}.
-Return ONLY JSON: {"hooks":[4 punchy on-screen hooks, max 8 words each],"caption":"post caption with a call to action, max 220 characters","hashtags":[10 to 12 relevant hashtags each starting with #],"tips":[3 concrete, specific tips to make THIS edit more engaging]}`;
-  try{let r;if(typeof SAMPLE.json==='function')r=await SAMPLE.json(prompt,{modelTier:'quick'});else{const x=await SAMPLE(prompt,{modelTier:'quick'});r=JSON.parse(x.text.match(/\{[\s\S]*\}/)[0])}
-    S.gen={hooks:(r.hooks||[]).map(String).slice(0,5),caption:String(r.caption||''),tags:(r.hashtags||[]).map(s=>String(s).replace(/\s/g,'')).slice(0,14),tips:(r.tips||[]).map(String).slice(0,4)};if(!S.gen.hooks.length)throw 0;commit()}
+function buildPrompt(){const tot=total(),fr=lang==='fr',tx=S.texts.map(o=>o.txt.replace(/\n/g,' ')).slice(0,6);
+  if(fr)return `Tu es expert(e) en vidéos courtes virales. Aide-moi pour une vidéo ${PF[S.platform].n}.
+- Sujet : ${S.topic||'(non précisé — propose un angle adapté à la niche)'}
+- Niche : ${t(S.niche)}
+- Ton : ${t(S.tone)}
+- Montage : ${tot.toFixed(1)} s, ${S.clips.length} plans, musique : ${S.music?'oui':'non'}
+- Textes à l’écran : ${tx.length?tx.join(' | '):'aucun'}
+
+Réponds en français, UNIQUEMENT avec ce JSON (sans autre texte) :
+{"hooks":["4 accroches percutantes de 8 mots max"],"caption":"une légende avec appel à l’action, 220 caractères max","hashtags":["10 à 12 hashtags pertinents commençant par #"],"tips":["3 conseils concrets pour rendre CE montage plus engageant"]}`;
+  return `You are a short-form viral video expert. Help me with a ${PF[S.platform].n} video.
+- Topic: ${S.topic||'(not given — suggest an angle that fits the niche)'}
+- Niche: ${t(S.niche)}
+- Tone: ${t(S.tone)}
+- Edit: ${tot.toFixed(1)} s, ${S.clips.length} shots, music: ${S.music?'yes':'no'}
+- On-screen texts: ${tx.length?tx.join(' | '):'none'}
+
+Answer in English, ONLY with this JSON (no other text):
+{"hooks":["4 punchy hooks, max 8 words each"],"caption":"a caption with a call to action, max 220 characters","hashtags":["10 to 12 relevant hashtags starting with #"],"tips":["3 concrete tips to make THIS edit more engaging"]}`}
+function setGen(r){const g={hooks:(r.hooks||[]).map(String).filter(Boolean).slice(0,5),caption:String(r.caption||''),tags:(r.hashtags||r.tags||[]).map(s=>String(s).replace(/\s/g,'')).filter(Boolean).map(s=>s[0]==='#'?s:'#'+s).slice(0,14),tips:(r.tips||[]).map(String).slice(0,4)};if(!g.hooks.length&&!g.tags.length)return false;if(!g.caption)g.caption=g.hooks[0]||'';S.gen=g;commit();return true}
+function parseAnswer(txt){txt=String(txt||'').replace(/[\u201C\u201D]/g,'"');const m=txt.match(/\{[\s\S]*\}/);if(m){try{return setGen(JSON.parse(m[0]))}catch(e){}}
+  const tags=[...new Set(txt.match(/#[\p{L}\p{N}_]+/gu)||[])];const lines=txt.split('\n').map(l=>l.replace(/^[\s>*\-•\d.)]+/,'').replace(/[*_]/g,'').trim()).filter(l=>l&&!/^#/.test(l)&&l.length<120&&!/[:：]$/.test(l));
+  let cap='';const hk=[];for(const l of lines){const m2=l.match(/^(l[ée]gende|caption|description)\s*[:：]\s*(.+)/i);if(m2){cap=m2[2];continue}if(/^(accroches?|hooks?|hashtags?|conseils?|tips?)\s*[:：]/i.test(l))continue;if(l.length<=90)hk.push(l);else if(!cap)cap=l}
+  return setGen({hooks:hk.slice(0,4),caption:cap,hashtags:tags})}
+async function genAI(){if(!SAMPLE||aiBusy)return;aiBusy=true;renderPanel();
+  try{let r;if(typeof SAMPLE.json==='function')r=await SAMPLE.json(buildPrompt(),{modelTier:'quick'});else{const x=await SAMPLE(buildPrompt(),{modelTier:'quick'});r=JSON.parse(x.text.match(/\{[\s\S]*\}/)[0])}if(!setGen(r))throw 0}
   catch(e){toast(e&&e.code==='rate_limited'?t('rate'):t('ai_err'));if(e&&e.code==='not_granted')SAMPLE=null}
   aiBusy=false;if(tab==='viral')renderPanel()}
 
